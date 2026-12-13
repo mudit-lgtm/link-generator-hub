@@ -45,7 +45,7 @@ function Page() {
         multiline
       />
 
-      <HowToUse heading={"How to use the iframe link generator"} steps={STEPS} />
+      <HowToUse heading={"How to use the Iframe Link Generator"} steps={STEPS} />
 
       <AeoBlock question={"How do I embed a link in an iframe?"} answer={"Use `<iframe src=\"URL\" title=\"...\" loading=\"lazy\"></iframe>`. Sites that send `X-Frame-Options: DENY` cannot be embedded — use a normal link instead."} />
 

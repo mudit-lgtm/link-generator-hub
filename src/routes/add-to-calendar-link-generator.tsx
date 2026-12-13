@@ -59,7 +59,7 @@ function Page() {
         build={(v) => buildCalendar({ title: v.t, start: v.allDay ? v.startDay : v.start, end: v.allDay ? v.endDay : v.end, allDay: v.allDay, location: v.loc, details: v.det, cal: v.cal }).url}
         notes={(v) => buildCalendar({ title: v.t, start: v.allDay ? v.startDay : v.start, end: v.allDay ? v.endDay : v.end, allDay: v.allDay, location: v.loc, details: v.det, cal: v.cal }).note}
         extra={(v, out) => v.cal === "ics" && out ? (
-          <a href={`data:text/calendar;charset=utf-8,${encodeURIComponent(out)}`} download="event.ics" className="inline-block px-4 py-2 rounded-lg bg-gradient-sunset text-white text-sm font-semibold shadow-warm">Download event.ics</a>
+          <a href={`data:text/calendar;charset=utf-8,${encodeURIComponent(out)}`} download="event.ics" className="inline-block px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90">Download event.ics</a>
         ) : null}
         outputLabel="Calendar link"
       />

@@ -14,10 +14,6 @@ const FAQS = [
     a: "It is an independent web utility published at shortlink.businestools.online, part of the businestools.online family of small-business web tools. There is no company account, no paywall and no sales team behind it.",
   },
   {
-    q: "Is this related to the LinkKit IoT / hardware platform?",
-    a: "No. Businestools Links has no connection to any hardware, firmware or IoT platform with a similar name. We publish browser-based URL builders only — nothing is installed, flashed or shipped.",
-  },
-  {
     q: "Do you store the data I type into a tool?",
     a: "No. Every URL is assembled in your browser with JavaScript. Nothing is posted to a server, so we never see phone numbers, email addresses, file links or messages. The one exception is the short link tool, which sends the URL you enter to the free is.gd service.",
   },
@@ -47,7 +43,7 @@ export const Route = createFileRoute("/about")({
             name: "Businestools Links",
             url: "/",
             description:
-              "Free browser-based URL builders for marketers, developers and small businesses. Not affiliated with any hardware or IoT product of a similar name.",
+              "Free browser-based URL builders for marketers, developers and small businesses.",
             knowsAbout: [
               "URL encoding",
               "wa.me click-to-chat links",
@@ -86,12 +82,6 @@ function Page() {
           to hit, and no account to create. Close the tab and the input is gone.
         </p>
 
-        <h2 className="text-xl md:text-2xl font-bold text-foreground pt-4">What we are not</h2>
-        <p>
-          Businestools Links is not a hardware platform, an IoT SDK, a device-connectivity kit, or a paid file-host debrid service.
-          If you arrived here looking for an embedded-systems product with a similar name, this is a different thing entirely: a web
-          page that writes URLs.
-        </p>
 
         <h2 className="text-xl md:text-2xl font-bold text-foreground pt-4">Editorial standards</h2>
         <ul className="list-disc pl-5 space-y-1.5">

@@ -43,7 +43,7 @@ function Page() {
         notes={(v) => buildMailto({ to: v.to, subject: v.subject, body: v.body, cc: v.cc, bcc: v.bcc, client: v.client }).note}
       />
 
-      <HowToUse heading={"How to use the mailto link generator"} steps={STEPS} />
+      <HowToUse heading={"How to use the Mailto Link Generator"} steps={STEPS} />
 
       <AeoBlock
         question={"How do I build a mailto link with a subject and body?"}

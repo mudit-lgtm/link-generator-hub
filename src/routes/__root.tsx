@@ -80,7 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "Businestools Links" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "theme-color", content: "#ff6b35" },
+      { name: "theme-color", content: "#3730a3" },
     ],
     scripts: [
       {
@@ -94,7 +94,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           url: "https://shortlink.businestools.online/",
           logo: "https://shortlink.businestools.online/icon.svg",
           parentOrganization: { "@type": "Organization", name: "Businestools", url: "https://businestools.online/" },
-          description: "Businestools Links is a free web utility that builds ready-to-use URLs — WhatsApp click-to-chat, mailto, QR, UTM, review, calendar and file links. Unrelated to any hardware or IoT product of a similar name.",
+          description: "Businestools Links is a free web utility that builds ready-to-use URLs: WhatsApp click-to-chat, mailto, QR, UTM, review, calendar and file links.",
         }),
       },
     ],
@@ -106,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
       },
     ],
   }),

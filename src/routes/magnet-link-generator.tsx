@@ -39,7 +39,7 @@ function Page() {
         outputLabel="Magnet link"
       />
 
-      <HowToUse heading={"How to use the magnet link generator"} steps={STEPS} />
+      <HowToUse heading={"How to use the Magnet Link Generator"} steps={STEPS} />
 
       <AeoBlock
         question={"What is a magnet link?"}

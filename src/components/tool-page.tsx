@@ -33,7 +33,7 @@ export function ToolPage({ c, children }: { c: ToolPageConfig; children: ReactNo
       <Breadcrumbs trail={[{ label: "Link Generator", to: "/" }, { label: c.name }]} />
       <ToolHero h1={c.h1} intro={c.intro} />
       {children}
-      <HowToUse heading={`How to use the ${c.name.toLowerCase()}`} steps={c.steps} />
+      <HowToUse heading={`How to use the ${c.name}`} steps={c.steps} />
       {c.aeo && <AeoBlock question={c.aeo.question} answer={c.aeo.answer} />}
       {c.sections?.map((s) => (
         <section key={s.h2} className="mt-10">

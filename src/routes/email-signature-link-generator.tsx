@@ -51,7 +51,7 @@ function Page() {
         ) : null}
       />
 
-      <HowToUse heading={"How to use the email signature link generator"} steps={STEPS} />
+      <HowToUse heading={"How to use the Email Signature Link Generator"} steps={STEPS} />
 
       <AeoBlock question={"How do I add clickable links to an email signature?"} answer={"Use real anchor tags: `mailto:` for email, `tel:` for phone and a full `https://` URL for your site. Inline styles are required because email clients strip stylesheets."} />
 

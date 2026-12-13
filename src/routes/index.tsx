@@ -17,9 +17,8 @@ export const Route = createFileRoute("/")({
   head: () => {
     const h = buildHead({
       title: TITLE, description: DESC, path: "/", name: "Link Generator Hub", faqs: FAQS,
-      breadcrumbs: [{ name: "Link Generator", item: "/" }],
-      extraSchemas: [
-        { "@context": "https://schema.org", "@type": "WebSite", name: "Businestools Links", url: "/" },
+            extraSchemas: [
+        { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "Businestools Links", url: "/", inLanguage: "en", publisher: { "@id": `${SITE_URL}/#organization` } },
         {
           "@context": "https://schema.org", "@type": "ItemList", name: "Free link generators",
           itemListElement: TOOLS.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.label, url: t.to })),
@@ -58,7 +57,7 @@ function Page() {
         <section key={g.id} className="mt-14" aria-labelledby={`g-${g.id}`}>
           <h2 id={`g-${g.id}`} className="text-2xl md:text-3xl font-bold mb-1">{g.title}</h2>
           <p className="text-sm text-muted-foreground mb-4">{g.blurb}</p>
-          <IconToolGrid tools={toolsInGroup(g.id)} />
+          <IconToolGrid flush tools={toolsInGroup(g.id)} />
         </section>
       ))}
 
