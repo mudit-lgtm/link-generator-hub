@@ -40,7 +40,7 @@ function Page() {
         notes={(v) => buildAffiliate({ url: v.u, param: v.param, tag: v.tag, subParam: v.subParam, sub: v.sub, cleanAmazon: v.clean }).note}
       />
 
-      <HowToUse heading={"How to use the affiliate link generator"} steps={STEPS} />
+      <HowToUse heading={"How to use the Affiliate Link Generator"} steps={STEPS} />
 
       <AeoBlock
         question={"How do I build an Amazon affiliate link?"}

@@ -9,17 +9,22 @@ export type { Tool };
 function BrandMark() {
   return (
     <span className="inline-flex items-center gap-2">
-      <span aria-hidden className="grid place-items-center w-8 h-8 rounded-lg bg-gradient-sunset text-white font-display font-extrabold text-base shadow-warm">B</span>
-      <span className="font-display font-extrabold tracking-tight text-xl">
-        <span className="text-gradient-sunset">Businestools</span><span className="text-foreground"> Links</span>
+      <span aria-hidden className="grid place-items-center w-8 h-8 rounded-lg bg-primary text-primary-foreground font-extrabold text-base">B</span>
+      <span className="font-bold tracking-tight text-lg text-foreground">
+        Businestools<span className="text-muted-foreground font-medium"> Links</span>
       </span>
     </span>
   );
 }
 
-function ToolIcon({ t, size = "w-6 h-6 text-xs" }: { t: Tool; size?: string }) {
+const abbr = (name: string) => {
+  const w = name.replace(/&/g, " ").split(/\s+/).filter(Boolean);
+  return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase();
+};
+
+function ToolIcon({ t, size = "w-7 h-7 text-[10px]" }: { t: Tool; size?: string }) {
   return (
-    <span aria-hidden className={`flex-shrink-0 ${size} rounded grid place-items-center bg-gradient-to-br ${t.accent ?? "from-orange-400 to-pink-500"} text-white`}>{t.icon}</span>
+    <span aria-hidden title={t.short} className={`flex-shrink-0 ${size} rounded-md grid place-items-center bg-accent text-accent-foreground font-bold tracking-tight`}>{abbr(t.short)}</span>
   );
 }
 
@@ -47,7 +52,7 @@ function MegaMenu() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-semibold text-foreground hover:text-primary hover:bg-accent transition"
+          className="inline-flex items-center gap-1 rounded-md px-3.5 py-1.5 text-sm font-semibold text-foreground hover:text-primary hover:bg-accent transition"
           aria-expanded={open}
           aria-haspopup="true"
         >
@@ -128,7 +133,7 @@ function RelatedTools() {
   const items = paths.map(toolByPath).filter((t): t is Tool => !!t);
   const siblings = toolsInGroup(current.group).filter((t) => t.to !== pathname && !paths.includes(t.to));
   return (
-    <section className="mt-12 rounded-2xl border border-border bg-card p-5 md:p-6 shadow-card" aria-labelledby="related-heading">
+    <section className="mt-12 rounded-xl border border-border bg-card p-5 md:p-6 shadow-card" aria-labelledby="related-heading">
       <h2 id="related-heading" className="text-lg md:text-xl font-bold mb-3">Related link generators</h2>
       <ul className="space-y-2 text-sm md:text-base">
         {items.map((t) => (
@@ -158,22 +163,22 @@ function RelatedTools() {
 export function ToolLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b border-border/60 bg-card/85 backdrop-blur-md sticky top-0 z-30 relative">
+      <header className="border-b border-border bg-card/90 backdrop-blur sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 grid grid-cols-[auto_1fr_auto] items-center gap-4">
           <Link to="/" className="flex items-center" aria-label="Businestools Links home">
             <BrandMark />
           </Link>
-          <nav aria-label="Main" className="flex items-center justify-center gap-1 rounded-full border border-border/70 bg-background/60 px-1.5 py-1 mx-auto w-fit shadow-sm">
-            <Link to="/" activeOptions={{ exact: true }} className="hidden sm:inline-flex items-center rounded-full px-3.5 py-1.5 text-sm font-semibold text-muted-foreground hover:text-primary hover:bg-accent transition" activeProps={{ className: "!text-primary bg-accent" }}>
+          <nav aria-label="Main" className="flex items-center justify-center gap-1 rounded-lg border border-border bg-muted/60 px-1 py-1 mx-auto w-fit">
+            <Link to="/" activeOptions={{ exact: true }} className="hidden sm:inline-flex items-center rounded-md px-3.5 py-1.5 text-sm font-semibold text-muted-foreground hover:text-primary hover:bg-accent transition" activeProps={{ className: "!text-primary bg-accent" }}>
               Home
             </Link>
-            <Link to="/whatsapp-link-generator" className="hidden md:inline-flex items-center rounded-full px-3.5 py-1.5 text-sm font-semibold text-muted-foreground hover:text-primary hover:bg-accent transition" activeProps={{ className: "!text-primary bg-accent" }}>
+            <Link to="/whatsapp-link-generator" className="hidden md:inline-flex items-center rounded-md px-3.5 py-1.5 text-sm font-semibold text-muted-foreground hover:text-primary hover:bg-accent transition" activeProps={{ className: "!text-primary bg-accent" }}>
               WhatsApp
             </Link>
-            <Link to="/utm-link-generator" className="hidden md:inline-flex items-center rounded-full px-3.5 py-1.5 text-sm font-semibold text-muted-foreground hover:text-primary hover:bg-accent transition" activeProps={{ className: "!text-primary bg-accent" }}>
+            <Link to="/utm-link-generator" className="hidden md:inline-flex items-center rounded-md px-3.5 py-1.5 text-sm font-semibold text-muted-foreground hover:text-primary hover:bg-accent transition" activeProps={{ className: "!text-primary bg-accent" }}>
               UTM
             </Link>
-            <Link to="/qr-code-link-generator" className="hidden md:inline-flex items-center rounded-full px-3.5 py-1.5 text-sm font-semibold text-muted-foreground hover:text-primary hover:bg-accent transition" activeProps={{ className: "!text-primary bg-accent" }}>
+            <Link to="/qr-code-link-generator" className="hidden md:inline-flex items-center rounded-md px-3.5 py-1.5 text-sm font-semibold text-muted-foreground hover:text-primary hover:bg-accent transition" activeProps={{ className: "!text-primary bg-accent" }}>
               QR Code
             </Link>
             <MegaMenu />
@@ -181,12 +186,12 @@ export function ToolLayout({ children }: { children: ReactNode }) {
           <span aria-hidden />
         </div>
       </header>
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-10 md:py-14">
         {children}
         <RelatedTools />
       </main>
 
-      <footer className="border-t border-border/60 mt-20 bg-card/60">
+      <footer className="border-t border-border mt-20 bg-card">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
           <div className="grid md:grid-cols-3 lg:grid-cols-6 gap-8 mb-8">
             <div className="lg:col-span-1">
@@ -197,6 +202,7 @@ export function ToolLayout({ children }: { children: ReactNode }) {
               <ul className="mt-4 space-y-2 text-sm">
                 <li><Link to="/" className="text-foreground/70 hover:text-primary">All link generators</Link></li>
                 <li><Link to="/about" className="text-foreground/70 hover:text-primary">About us</Link></li>
+                <li><Link to="/sitemap" className="text-foreground/70 hover:text-primary">Sitemap</Link></li>
               </ul>
             </div>
             {GROUPS.map((g) => (
@@ -220,15 +226,15 @@ export function ToolLayout({ children }: { children: ReactNode }) {
   );
 }
 
-export function IconToolGrid({ tools = TOOLS, heading }: { tools?: Tool[]; heading?: string }) {
+export function IconToolGrid({ tools = TOOLS, heading, flush = false }: { tools?: Tool[]; heading?: string; flush?: boolean }) {
   return (
-    <section className="mt-12">
+    <section className={flush ? "" : "mt-12"}>
       {heading && <h2 className="text-2xl md:text-3xl font-bold mb-5">{heading}</h2>}
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {tools.map((t) => (
-          <Link key={t.to} to={t.to} className="group block rounded-2xl border border-border bg-card p-4 hover:border-primary hover:shadow-warm hover:-translate-y-0.5 transition-all">
+          <Link key={t.to} to={t.to} className="group block rounded-xl border border-border bg-card p-4 hover:border-primary/60 hover:shadow-warm transition">
             <div className="flex items-start gap-3">
-              <ToolIcon t={t} size="w-11 h-11 text-xl rounded-xl" />
+              <ToolIcon t={t} size="w-10 h-10 text-xs" />
               <div className="min-w-0">
                 <h3 className="font-semibold text-foreground group-hover:text-primary transition text-sm md:text-base leading-tight">{t.label}</h3>
                 <p className="text-xs md:text-sm text-muted-foreground leading-snug mt-1">{t.blurb}</p>

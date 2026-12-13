@@ -37,7 +37,7 @@ function Page() {
         notes={(v, out) => whatsAppNote(v.phone || "", out)}
       />
 
-      <HowToUse heading={"How to use the whatsapp link generator"} steps={STEPS} />
+      <HowToUse heading={"How to use the WhatsApp Link Generator"} steps={STEPS} />
 
       <AeoBlock
         question={"How do I create a WhatsApp click-to-chat link?"}

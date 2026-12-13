@@ -39,7 +39,7 @@ function Page() {
         notes={(v, out) => (!out && String(v.pid || "").trim() ? "That does not look like a Place ID. It is a single string of letters, numbers, - and _ (usually starting with ChIJ), not a URL or a business name." : null)}
       />
 
-      <HowToUse heading={"How to use the google review link generator"} steps={STEPS} />
+      <HowToUse heading={"How to use the Google Review Link Generator"} steps={STEPS} />
 
       <AeoBlock
         question={"How do I create a Google review link?"}

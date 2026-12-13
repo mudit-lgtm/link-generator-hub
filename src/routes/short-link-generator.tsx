@@ -67,7 +67,7 @@ function Page() {
         <Field label="Custom alias (optional)" hint="5 to 30 letters, numbers or underscores.">
           <input className={inputCls} placeholder="spring_sale" value={alias} onChange={(e) => setAlias(e.target.value)} />
         </Field>
-        <button type="button" onClick={shorten} disabled={busy || !u.trim()} className="px-4 py-2 rounded-lg bg-gradient-sunset text-white text-sm font-semibold shadow-warm disabled:opacity-40">
+        <button type="button" onClick={shorten} disabled={busy || !u.trim()} className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 disabled:opacity-40">
           {busy ? "Shortening…" : "Shorten URL"}
         </button>
         {err && <p className="text-sm text-destructive" role="alert">{err}</p>}

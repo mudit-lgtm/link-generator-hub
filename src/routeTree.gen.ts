@@ -17,6 +17,7 @@ import { Route as SocialProfileLinkGeneratorRouteImport } from './routes/social-
 import { Route as SmsLinkGeneratorRouteImport } from './routes/sms-link-generator'
 import { Route as SlugGeneratorRouteImport } from './routes/slug-generator'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SitemapRouteImport } from './routes/sitemap'
 import { Route as ShortLinkGeneratorRouteImport } from './routes/short-link-generator'
 import { Route as QrCodeLinkGeneratorRouteImport } from './routes/qr-code-link-generator'
 import { Route as PaymentLinkGeneratorRouteImport } from './routes/payment-link-generator'
@@ -76,6 +77,11 @@ const SlugGeneratorRoute = SlugGeneratorRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapRoute = SitemapRouteImport.update({
+  id: '/sitemap',
+  path: '/sitemap',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShortLinkGeneratorRoute = ShortLinkGeneratorRouteImport.update({
@@ -194,6 +200,7 @@ export interface FileRoutesByFullPath {
   '/payment-link-generator': typeof PaymentLinkGeneratorRoute
   '/qr-code-link-generator': typeof QrCodeLinkGeneratorRoute
   '/short-link-generator': typeof ShortLinkGeneratorRoute
+  '/sitemap': typeof SitemapRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slug-generator': typeof SlugGeneratorRoute
   '/sms-link-generator': typeof SmsLinkGeneratorRoute
@@ -222,6 +229,7 @@ export interface FileRoutesByTo {
   '/payment-link-generator': typeof PaymentLinkGeneratorRoute
   '/qr-code-link-generator': typeof QrCodeLinkGeneratorRoute
   '/short-link-generator': typeof ShortLinkGeneratorRoute
+  '/sitemap': typeof SitemapRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slug-generator': typeof SlugGeneratorRoute
   '/sms-link-generator': typeof SmsLinkGeneratorRoute
@@ -251,6 +259,7 @@ export interface FileRoutesById {
   '/payment-link-generator': typeof PaymentLinkGeneratorRoute
   '/qr-code-link-generator': typeof QrCodeLinkGeneratorRoute
   '/short-link-generator': typeof ShortLinkGeneratorRoute
+  '/sitemap': typeof SitemapRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slug-generator': typeof SlugGeneratorRoute
   '/sms-link-generator': typeof SmsLinkGeneratorRoute
@@ -281,6 +290,7 @@ export interface FileRouteTypes {
     | '/payment-link-generator'
     | '/qr-code-link-generator'
     | '/short-link-generator'
+    | '/sitemap'
     | '/sitemap.xml'
     | '/slug-generator'
     | '/sms-link-generator'
@@ -309,6 +319,7 @@ export interface FileRouteTypes {
     | '/payment-link-generator'
     | '/qr-code-link-generator'
     | '/short-link-generator'
+    | '/sitemap'
     | '/sitemap.xml'
     | '/slug-generator'
     | '/sms-link-generator'
@@ -337,6 +348,7 @@ export interface FileRouteTypes {
     | '/payment-link-generator'
     | '/qr-code-link-generator'
     | '/short-link-generator'
+    | '/sitemap'
     | '/sitemap.xml'
     | '/slug-generator'
     | '/sms-link-generator'
@@ -366,6 +378,7 @@ export interface RootRouteChildren {
   PaymentLinkGeneratorRoute: typeof PaymentLinkGeneratorRoute
   QrCodeLinkGeneratorRoute: typeof QrCodeLinkGeneratorRoute
   ShortLinkGeneratorRoute: typeof ShortLinkGeneratorRoute
+  SitemapRoute: typeof SitemapRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SlugGeneratorRoute: typeof SlugGeneratorRoute
   SmsLinkGeneratorRoute: typeof SmsLinkGeneratorRoute
@@ -432,6 +445,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap': {
+      id: '/sitemap'
+      path: '/sitemap'
+      fullPath: '/sitemap'
+      preLoaderRoute: typeof SitemapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/short-link-generator': {
@@ -582,6 +602,7 @@ const rootRouteChildren: RootRouteChildren = {
   PaymentLinkGeneratorRoute: PaymentLinkGeneratorRoute,
   QrCodeLinkGeneratorRoute: QrCodeLinkGeneratorRoute,
   ShortLinkGeneratorRoute: ShortLinkGeneratorRoute,
+  SitemapRoute: SitemapRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SlugGeneratorRoute: SlugGeneratorRoute,
   SmsLinkGeneratorRoute: SmsLinkGeneratorRoute,

@@ -129,7 +129,7 @@ function Page() {
           <div className="flex flex-col items-start gap-3">
             <img src={png} alt="Generated QR code" className="w-48 h-48 rounded-lg border border-border p-2" style={{ background: bg }} />
             <div className="flex flex-wrap gap-2">
-              <a href={png} download="qr-code.png" className="px-4 py-2 rounded-lg bg-gradient-sunset text-white text-sm font-semibold shadow-warm">Download PNG</a>
+              <a href={png} download="qr-code.png" className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90">Download PNG</a>
               <a href={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`} download="qr-code.svg" className="px-4 py-2 rounded-lg border border-primary text-primary text-sm font-semibold hover:bg-accent">Download SVG (print quality)</a>
             </div>
           </div>

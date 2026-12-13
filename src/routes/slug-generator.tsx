@@ -37,7 +37,7 @@ function Page() {
         notes={(v, out) => (out && out.length > 60 ? "Over 60 characters. Shorter slugs are easier to read and share." : null)}
       />
 
-      <HowToUse heading={"How to use the seo url slug generator"} steps={STEPS} />
+      <HowToUse heading={"How to use the SEO URL Slug Generator"} steps={STEPS} />
 
       <AeoBlock
         question={"What makes a good SEO URL slug?"}

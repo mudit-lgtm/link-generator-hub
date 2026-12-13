@@ -70,6 +70,8 @@ export const TOOLS: Tool[] = [
 ];
 
 export const SITE_URL = "https://shortlink.businestools.online";
+/** Update when page content changes materially; emitted as <lastmod> in the XML sitemap. */
+export const SITE_LASTMOD = "2026-12-13";
 export const TOOL_PATHS = TOOLS.map((t) => t.to);
 export const toolByPath = (p: string) => TOOLS.find((t) => t.to === p);
 export const toolsInGroup = (g: ToolGroup) => TOOLS.filter((t) => t.group === g);

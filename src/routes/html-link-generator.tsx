@@ -41,7 +41,7 @@ function Page() {
         outputLabel="Link code"
       />
 
-      <HowToUse heading={"How to use the html link generator"} steps={STEPS} />
+      <HowToUse heading={"How to use the HTML Link Generator"} steps={STEPS} />
 
       <AeoBlock question={"How do I make a clickable link in HTML?"} answer={"Wrap the anchor text in an `<a href=\"URL\">` tag. Add `target=\"_blank\" rel=\"noopener\"` to open a new tab safely, and `rel=\"nofollow\"` for paid or untrusted links."} />
 

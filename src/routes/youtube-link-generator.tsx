@@ -44,7 +44,7 @@ function Page() {
         notes={(v) => buildYouTube({ kind: v.kind, video: v.video, time: v.time, channel: v.channel, autoplay: v.auto }).note}
       />
 
-      <HowToUse heading={"How to use the youtube link generator"} steps={STEPS} />
+      <HowToUse heading={"How to use the YouTube Link Generator"} steps={STEPS} />
 
       <AeoBlock
         question={"How do I create a YouTube auto-subscribe link?"}

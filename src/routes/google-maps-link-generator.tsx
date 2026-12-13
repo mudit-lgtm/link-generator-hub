@@ -44,7 +44,7 @@ function Page() {
         multiline={false}
       />
 
-      <HowToUse heading={"How to use the google maps link generator"} steps={STEPS} />
+      <HowToUse heading={"How to use the Google Maps Link Generator"} steps={STEPS} />
 
       <AeoBlock
         question={"What's the URL format for a Google Maps link?"}

@@ -42,7 +42,7 @@ function Page() {
         notes={(v) => { const r = buildUtm({ url: v.u, source: v.source, medium: v.medium, campaign: v.campaign, id: v.id, term: v.term, content: v.content, normalize: v.normalize }); return r.warnings[0] ?? null; }}
       />
 
-      <HowToUse heading={"How to use the utm link generator"} steps={STEPS} />
+      <HowToUse heading={"How to use the UTM Link Generator"} steps={STEPS} />
 
       <AeoBlock
         question={"What are the standard UTM parameters?"}

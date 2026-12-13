@@ -37,7 +37,7 @@ function Page() {
         notes={(v) => buildDriveLink(String(v.u || ""), v.mode, !!v.office).note}
       />
 
-      <HowToUse heading={"How to use the google drive direct link generator"} steps={STEPS} />
+      <HowToUse heading={"How to use the Google Drive Direct Link Generator"} steps={STEPS} />
 
       <AeoBlock
         question={"How do I make a Google Drive direct download link?"}

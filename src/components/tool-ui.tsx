@@ -15,7 +15,7 @@ export function CopyButton({ value, label = "Copy" }: { value: string; label?: s
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
       }}
-      className="px-3 py-1.5 rounded-md bg-gradient-sunset text-primary-foreground text-xs font-semibold shadow-warm hover:opacity-90 disabled:opacity-40 transition"
+      className="px-3 py-1.5 rounded-md bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 disabled:opacity-40 transition"
       disabled={!value}
     >
       {copied ? "Copied!" : label}
@@ -50,7 +50,7 @@ export const inputCls =
 export function FaqSection({ items, heading = "Frequently asked questions" }: { items: { q: string; a: string }[]; heading?: string; keywords?: string[] }) {
   return (
     <section className="mt-12" aria-labelledby="faq-heading">
-      <h2 id="faq-heading" className="text-2xl md:text-3xl font-bold mb-5 text-gradient-sunset">{heading}</h2>
+      <h2 id="faq-heading" className="text-2xl md:text-3xl font-bold mb-5">{heading}</h2>
       <div className="space-y-3">
         {items.map((it) => (
           <details key={it.q} className="rounded-xl border border-border bg-card p-4 group shadow-card">
@@ -70,13 +70,11 @@ export function ToolHero({ h1, intro, eyebrow }: { h1: string; intro: string; ke
   return (
     <div className="mb-8 animate-fade-up">
       {eyebrow && (
-        <span className="inline-block text-xs font-semibold uppercase tracking-widest text-primary bg-accent rounded-full px-3 py-1 mb-3">
+        <span className="inline-block text-xs font-semibold tracking-wide text-accent-foreground bg-accent rounded-full px-3 py-1 mb-3">
           {eyebrow}
         </span>
       )}
-      <h1 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 leading-tight">
-        <span className="text-gradient-sunset">{h1}</span>
-      </h1>
+      <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4 leading-[1.1] text-foreground">{h1}</h1>
       <p className="text-foreground/80 leading-relaxed text-base md:text-lg">{intro}</p>
     </div>
   );
@@ -84,9 +82,8 @@ export function ToolHero({ h1, intro, eyebrow }: { h1: string; intro: string; ke
 
 export function ToolCard({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 md:p-6 shadow-warm space-y-4 relative overflow-hidden">
-      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-sunset" aria-hidden />
-      {children}
+    <div className="rounded-xl border border-border bg-card p-5 md:p-6 shadow-warm space-y-4">
+            {children}
     </div>
   );
 }
@@ -98,7 +95,7 @@ export function HowToUse({ steps, heading = "How to use" }: { steps: string[]; h
       <ol className="space-y-2">
         {steps.map((s, i) => (
           <li key={i} className="flex gap-3 items-start">
-            <span className="flex-shrink-0 w-7 h-7 rounded-full bg-gradient-sunset text-white text-xs font-bold grid place-items-center">{i + 1}</span>
+            <span className="flex-shrink-0 w-7 h-7 rounded-full bg-primary text-primary-foreground text-xs font-bold grid place-items-center">{i + 1}</span>
             <span className="text-sm md:text-base text-foreground/85 leading-relaxed pt-0.5">{s}</span>
           </li>
         ))}
@@ -110,8 +107,8 @@ export function HowToUse({ steps, heading = "How to use" }: { steps: string[]; h
 /* AEO direct-answer block (≤55 words, optimized for AI Overviews / featured snippets) */
 export function AeoBlock({ question, answer }: { question: string; answer: string; keywords?: string[] }) {
   return (
-    <section className="mt-10 rounded-2xl border border-primary/30 bg-accent/40 p-5 md:p-6 relative">
-      <span className="absolute -top-3 left-4 text-[10px] font-bold uppercase tracking-widest bg-gradient-sunset text-white px-2 py-0.5 rounded-md">
+    <section className="mt-10 rounded-xl border border-primary/25 bg-accent/50 p-5 md:p-6 relative">
+      <span className="absolute -top-3 left-4 text-[10px] font-bold uppercase tracking-widest bg-primary text-primary-foreground px-2 py-0.5 rounded">
         Direct answer
       </span>
       <h2 className="text-lg md:text-xl font-bold mb-2">{question}</h2>
@@ -136,7 +133,7 @@ export function WorkedExample({
     <section className="mt-10">
       <h2 className="text-xl md:text-2xl font-bold mb-3">{heading}</h2>
       {intro && <p className="text-sm md:text-base text-foreground/80 leading-relaxed mb-4">{intro}</p>}
-      <div className="overflow-x-auto rounded-2xl border border-border bg-card shadow-card">
+      <div className="overflow-x-auto rounded-xl border border-border bg-card shadow-card">
         <table className="w-full text-left text-xs md:text-sm">
           <thead className="bg-accent/50">
             <tr>
@@ -234,7 +231,8 @@ export function buildSchemas({ name, description, url, faqs, breadcrumbs, extra 
         url: absoluteUrl(url),
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         isAccessibleForFree: true,
-        publisher: { "@type": "Organization", name: "Businestools Links", url: SITE_URL + "/" },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: "en",
       }),
     },
   ];
