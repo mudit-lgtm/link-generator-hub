@@ -126,6 +126,7 @@ function RelatedTools() {
   if (!current) return null;
   const paths = RELATED[pathname] ?? toolsInGroup(current.group).filter((t) => t.to !== pathname).map((t) => t.to);
   const items = paths.map(toolByPath).filter((t): t is Tool => !!t);
+  const siblings = toolsInGroup(current.group).filter((t) => t.to !== pathname && !paths.includes(t.to));
   return (
     <section className="mt-12 rounded-2xl border border-border bg-card p-5 md:p-6 shadow-card" aria-labelledby="related-heading">
       <h2 id="related-heading" className="text-lg md:text-xl font-bold mb-3">Related link generators</h2>
@@ -137,6 +138,16 @@ function RelatedTools() {
           </li>
         ))}
       </ul>
+      {siblings.length > 0 && (
+        <>
+          <h3 className="mt-5 text-sm font-bold uppercase tracking-widest text-primary">More {GROUPS.find((g) => g.id === current.group)?.title.toLowerCase()}</h3>
+          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            {siblings.map((t) => (
+              <li key={t.to}><Link to={t.to} className="text-foreground/80 hover:text-primary hover:underline">{t.label}</Link></li>
+            ))}
+          </ul>
+        </>
+      )}
       <p className="mt-4 text-sm text-foreground/80">
         Browse every tool in the <Link to="/" className="text-primary font-semibold hover:underline">free link generator hub</Link>.
       </p>

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { shortenWithIsGd, validateAlias } from "@/lib/shorten";
 import { ToolCard, Field, inputCls, OutputBlock } from "@/components/tool-ui";
 import { ToolPage, toolHead, type ToolPageConfig } from "@/components/tool-page";
 
@@ -48,17 +49,12 @@ function Page() {
 
   async function shorten() {
     const url = u.trim();
-    if (!/^https?:\/\//i.test(url)) { setErr("Enter a full URL starting with http:// or https://."); setOut(""); return; }
+    const aliasErr = validateAlias(alias);
+    if (!/^https?:\/\/[^\s]+\.[^\s]+/i.test(url)) { setErr("Enter a full URL starting with http:// or https://."); setOut(""); return; }
+    if (aliasErr) { setErr(aliasErr); setOut(""); return; }
     setBusy(true); setErr(""); setOut("");
-    try {
-      const q = new URLSearchParams({ format: "json", url });
-      if (alias.trim()) q.set("shorturl", alias.trim());
-      const r = await fetch(`https://is.gd/create.php?${q.toString()}`);
-      const j = await r.json();
-      if (j.shorturl) setOut(j.shorturl); else setErr(j.errormessage || "The service could not shorten this URL.");
-    } catch {
-      setErr("Could not reach is.gd. Check your connection or try again in a moment.");
-    }
+    const r = await shortenWithIsGd(url, alias);
+    if (r.short) setOut(r.short); else setErr(r.error ?? "The service could not shorten this URL.");
     setBusy(false);
   }
 

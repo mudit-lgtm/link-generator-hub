@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
+import { buildWifiQr, contrastRatio } from "@/lib/link-builders";
 import { ToolCard, Field, inputCls } from "@/components/tool-ui";
 import { ToolPage, toolHead, type ToolPageConfig } from "@/components/tool-page";
 
@@ -11,7 +12,7 @@ const c: ToolPageConfig = {
   description: "Turn any link, WhatsApp URL, Wi-Fi text or plain text into a QR code PNG you can download. Generated in your browser, nothing uploaded. Free, no signup.",
   h1: "QR Code Link Generator",
   intro: "Paste a link or text and download a QR code as a PNG. The code is drawn in your browser, so the content is never sent to a server.",
-  steps: ["Paste the link or text.", "Choose a size and error-correction level.", "Download the PNG and test-scan it with a phone before printing."],
+  steps: ["Paste the link or text, or choose Wi-Fi login.", "Choose size, colors and error correction.", "Download the PNG, or the SVG for print, and test-scan it with a phone before printing."],
   aeo: {
     question: "How do I make a QR code for a link?",
     answer: "Paste the URL into a QR generator, download the image, and scan it with a phone before using it. Use a static code like this one for permanent links, since it encodes the URL directly and never expires.",
@@ -29,7 +30,7 @@ const c: ToolPageConfig = {
       { input: "WhatsApp chat", output: "https://wa.me/15555550123?text=Hi" },
       { input: "Wi-Fi network", output: "WIFI:T:WPA;S:CafeGuest;P:password123;;" },
     ],
-    note: "Build the WhatsApp URL with the WhatsApp link generator first, then paste it here.",
+    note: "Choose Wi-Fi network login to fill in the Wi-Fi string for you. For WhatsApp, build the URL with the WhatsApp link generator first, then paste it here.",
   },
   pitfalls: [
     { problem: "Printing too small", fix: "Keep printed codes at least 2 cm (about 0.8 in) wide and leave a blank margin on all four sides." },
@@ -49,31 +50,66 @@ export const Route = createFileRoute("/qr-code-link-generator")({
 });
 
 function Page() {
+  const [type, setType] = useState<"text" | "wifi">("text");
   const [text, setText] = useState("");
+  const [ssid, setSsid] = useState("");
+  const [pw, setPw] = useState("");
+  const [sec, setSec] = useState("WPA");
+  const [hidden, setHidden] = useState(false);
   const [size, setSize] = useState(320);
   const [level, setLevel] = useState<"L" | "M" | "Q" | "H">("M");
+  const [fg, setFg] = useState("#000000");
+  const [bg, setBg] = useState("#ffffff");
   const [png, setPng] = useState("");
+  const [svg, setSvg] = useState("");
   const [err, setErr] = useState("");
+
+  const content = type === "wifi" ? buildWifiQr({ ssid, password: pw, security: sec, hidden }) : text.trim();
+  const ratio = contrastRatio(fg, bg);
 
   useEffect(() => {
     let live = true;
-    if (!text.trim()) { setPng(""); setErr(""); return; }
-    QRCode.toDataURL(text.trim(), { width: size, margin: 2, errorCorrectionLevel: level })
-      .then((d) => { if (live) { setPng(d); setErr(""); } })
-      .catch(() => { if (live) { setPng(""); setErr("That is too much text to fit in a QR code. Shorten it."); } });
+    if (!content) { setPng(""); setSvg(""); setErr(""); return; }
+    const opts = { margin: 2, errorCorrectionLevel: level, color: { dark: fg, light: bg } } as const;
+    Promise.all([QRCode.toDataURL(content, { ...opts, width: size }), QRCode.toString(content, { ...opts, type: "svg" })])
+      .then(([d, v]) => { if (live) { setPng(d); setSvg(v); setErr(""); } })
+      .catch(() => { if (live) { setPng(""); setSvg(""); setErr("That is too much text to fit in a QR code. Shorten it."); } });
     return () => { live = false; };
-  }, [text, size, level]);
+  }, [content, size, level, fg, bg]);
 
   return (
     <ToolPage c={c}>
       <ToolCard>
-        <Field label="URL or text">
-          <input className={inputCls} value={text} onChange={(e) => setText(e.target.value)} placeholder="https://example.com" />
+        <Field label="What should the code contain?">
+          <select className={inputCls} value={type} onChange={(e) => setType(e.target.value as "text" | "wifi")}>
+            <option value="text">A link or text</option>
+            <option value="wifi">Wi-Fi network login</option>
+          </select>
         </Field>
-        <div className="grid sm:grid-cols-2 gap-4">
+        {type === "text" ? (
+          <Field label="URL or text">
+            <input className={inputCls} value={text} onChange={(e) => setText(e.target.value)} placeholder="https://example.com" />
+          </Field>
+        ) : (
+          <>
+            <Field label="Network name (SSID)"><input className={inputCls} value={ssid} onChange={(e) => setSsid(e.target.value)} placeholder="CafeGuest" /></Field>
+            <Field label="Password"><input className={inputCls} value={pw} onChange={(e) => setPw(e.target.value)} disabled={sec === "nopass"} /></Field>
+            <div className="grid sm:grid-cols-2 gap-4 items-end">
+              <Field label="Security">
+                <select className={inputCls} value={sec} onChange={(e) => setSec(e.target.value)}>
+                  <option value="WPA">WPA / WPA2 / WPA3</option>
+                  <option value="WEP">WEP</option>
+                  <option value="nopass">None (open network)</option>
+                </select>
+              </Field>
+              <label className="flex items-center gap-2 text-sm font-medium"><input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)} className="w-4 h-4 accent-primary" /> Hidden network</label>
+            </div>
+          </>
+        )}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <Field label="Size">
             <select className={inputCls} value={size} onChange={(e) => setSize(Number(e.target.value))}>
-              {[256, 320, 512, 1024].map((s) => <option key={s} value={s}>{s} × {s} px</option>)}
+              {[256, 320, 512, 1024].map((x) => <option key={x} value={x}>{x} × {x} px</option>)}
             </select>
           </Field>
           <Field label="Error correction">
@@ -84,12 +120,18 @@ function Page() {
               <option value="H">High (30%)</option>
             </select>
           </Field>
+          <Field label="Code color"><input type="color" value={fg} onChange={(e) => setFg(e.target.value)} className="h-10 w-full rounded-lg border border-input bg-background" /></Field>
+          <Field label="Background"><input type="color" value={bg} onChange={(e) => setBg(e.target.value)} className="h-10 w-full rounded-lg border border-input bg-background" /></Field>
         </div>
+        {ratio < 4 && <p role="status" className="text-xs md:text-sm text-amber-700">Low contrast ({ratio.toFixed(1)}:1). Scanners need a dark code on a light background, ideally 4:1 or more, and the code must be darker than the background.</p>}
         {err && <p className="text-sm text-destructive" role="alert">{err}</p>}
         {png && (
           <div className="flex flex-col items-start gap-3">
-            <img src={png} alt="Generated QR code" className="w-48 h-48 rounded-lg border border-border bg-white p-2" />
-            <a href={png} download="qr-code.png" className="px-4 py-2 rounded-lg bg-gradient-sunset text-white text-sm font-semibold shadow-warm">Download PNG</a>
+            <img src={png} alt="Generated QR code" className="w-48 h-48 rounded-lg border border-border p-2" style={{ background: bg }} />
+            <div className="flex flex-wrap gap-2">
+              <a href={png} download="qr-code.png" className="px-4 py-2 rounded-lg bg-gradient-sunset text-white text-sm font-semibold shadow-warm">Download PNG</a>
+              <a href={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`} download="qr-code.svg" className="px-4 py-2 rounded-lg border border-primary text-primary text-sm font-semibold hover:bg-accent">Download SVG (print quality)</a>
+            </div>
           </div>
         )}
       </ToolCard>

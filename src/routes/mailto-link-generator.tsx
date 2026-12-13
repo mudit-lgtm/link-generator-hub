@@ -1,13 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ToolLayout } from "@/components/ToolLayout";
+import { buildMailto } from "@/lib/link-builders";
 import {
   ToolHero, ToolCard, Field, inputCls, OutputBlock, HowToUse, FaqSection,
   WorkedExample, Pitfalls, Breadcrumbs, buildHead, AeoBlock, ToolForm,
 } from "@/components/tool-ui";
-import { SEO } from "@/lib/seo-keywords";
-
-const KW = SEO["/mailto-link-generator"]?.keywords ?? [];
 
 const FAQS = [{"q": "Will every email client open the link?", "a": "All major clients — Gmail (with the right default), Apple Mail, Outlook, Thunderbird — handle mailto links."}, {"q": "Why are line breaks broken?", "a": "Encode newlines as `%0A` (or just type them in the body field above — we encode automatically)."}, {"q": "Can I send multiple recipients?", "a": "Yes — comma-separate addresses in `to`, `cc` or `bcc`."}, {"q": "Are mailto attachments possible?", "a": "No — RFC 6068 does not allow attachments via mailto links."}, {"q": "How long can a mailto link be?", "a": "There is no fixed limit; some clients and browsers cut very long mailto links, so keep bodies short and link to a page for details."}];
 const STEPS = ["Enter the recipient address.", "Add subject, body and optional CC/BCC.", "Copy the mailto: link.", "Add it to a button, signature or website CTA."];
@@ -27,12 +25,22 @@ function Page() {
   return (
     <ToolLayout>
       <Breadcrumbs trail={[{ label: "Link Generator", to: "/" }, { label: "Mailto Link Generator" }]} />
-      <ToolHero h1={"Mailto & Gmail Link Generator"} intro={DESC} keywords={KW} />
+      <ToolHero h1={"Mailto & Gmail Link Generator"} intro={DESC} />
 
       <ToolForm
-        fields={[{"name": "to", "label": "To", "type": "email", "placeholder": "team@example.com"}, {"name": "subject", "label": "Subject", "type": "text"}, {"name": "body", "label": "Body", "type": "textarea"}, {"name": "cc", "label": "CC (optional)", "type": "text"}, {"name": "bcc", "label": "BCC (optional)", "type": "text"}, {"name": "client", "label": "Link type", "type": "select", "default": "mailto", "options": [{"value": "mailto", "label": "mailto: link (any email app)"}, {"value": "gmail", "label": "Gmail compose link (opens Gmail on the web)"}]}]}
-        build={(v) => { if(!v.to) return ''; if(v.client==='gmail'){ const g=new URLSearchParams({view:'cm',fs:'1',to:v.to}); if(v.subject)g.set('su',v.subject); if(v.body)g.set('body',v.body); if(v.cc)g.set('cc',v.cc); if(v.bcc)g.set('bcc',v.bcc); return `https://mail.google.com/mail/?${g.toString().replace(/\+/g,'%20')}`; } const p=new URLSearchParams(); if(v.subject)p.set('subject',v.subject); if(v.body)p.set('body',v.body); if(v.cc)p.set('cc',v.cc); if(v.bcc)p.set('bcc',v.bcc); const q=p.toString().replace(/\+/g,'%20'); return `mailto:${v.to}${q?'?'+q:''}`; }}
-        
+        fields={[
+          { name: "to", label: "To", type: "text", placeholder: "team@example.com", hint: "Separate several addresses with commas." },
+          { name: "subject", label: "Subject", type: "text" },
+          { name: "body", label: "Body", type: "textarea" },
+          { name: "cc", label: "CC (optional)", type: "text" },
+          { name: "bcc", label: "BCC (optional)", type: "text" },
+          { name: "client", label: "Link type", type: "select", default: "mailto", options: [{ value: "mailto", label: "mailto: link (any email app)" }, { value: "gmail", label: "Gmail compose link (opens Gmail on the web)" }] },
+          { name: "html", label: "Output as an HTML link", type: "checkbox" },
+          { name: "label", label: "Link text for the HTML version", type: "text", placeholder: "Email us" },
+        ]}
+        showIf={{ label: (v) => !!v.html }}
+        build={(v) => buildMailto({ to: v.to, subject: v.subject, body: v.body, cc: v.cc, bcc: v.bcc, client: v.client, html: v.html, label: v.label }).url}
+        notes={(v) => buildMailto({ to: v.to, subject: v.subject, body: v.body, cc: v.cc, bcc: v.bcc, client: v.client }).note}
       />
 
       <HowToUse heading={"How to use the mailto link generator"} steps={STEPS} />
@@ -40,7 +48,7 @@ function Page() {
       <AeoBlock
         question={"How do I build a mailto link with a subject and body?"}
         answer={"Use `mailto:address@example.com?subject=Hi&body=Message`. Subject and body must be URL-encoded; multiple recipients separate with commas; CC and BCC use `cc=` and `bcc=` params."}
-        keywords={KW}
+       
       />
 
 
@@ -48,7 +56,7 @@ function Page() {
 
       <Pitfalls items={[{"problem": "Publishing a plain address in the page text", "fix": "Scrapers harvest it within days. The mailto link itself is enough; the address does not need to appear as visible text."}, {"problem": "Long bodies", "fix": "Some clients, notably older Outlook builds, cut very long mailto URLs. Keep templates to a few prompting lines."}, {"problem": "Assuming a desktop mail client exists", "fix": "On machines with no configured client nothing happens. Show the address as a copyable fallback next to the button."}, {"problem": "Using real line breaks in the body", "fix": "They must be encoded as %0A, otherwise the link breaks at the first newline."}]} />
 
-      <FaqSection items={FAQS} keywords={KW} heading={"FAQ"} />
+      <FaqSection items={FAQS} heading={"FAQ"} />
 
 
 

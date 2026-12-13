@@ -31,6 +31,15 @@ export const Route = createFileRoute("/")({
   component: Page,
 });
 
+const WORKFLOWS: { title: string; steps: { to: string; label: string }[]; why: string }[] = [
+  { title: "Track a campaign and print it", steps: [{ to: "/utm-link-generator", label: "Tag with UTM" }, { to: "/short-link-generator", label: "Shorten" }, { to: "/qr-code-link-generator", label: "Make a QR code" }], why: "Tag the landing page so analytics can attribute visits, shorten it for SMS or print, then turn it into a scannable code." },
+  { title: "Collect Google reviews", steps: [{ to: "/google-review-link-generator", label: "Build the review link" }, { to: "/qr-code-link-generator", label: "Make a QR code" }, { to: "/sms-link-generator", label: "Send by text" }], why: "A direct review link on a counter card or follow-up text turns happy customers into reviews." },
+  { title: "Let customers contact you", steps: [{ to: "/whatsapp-link-generator", label: "WhatsApp chat" }, { to: "/sms-link-generator", label: "Text or call" }, { to: "/mailto-link-generator", label: "Email" }, { to: "/email-signature-link-generator", label: "Signature" }], why: "Offer every channel from one page, then reuse the same links in your email signature." },
+  { title: "Promote an event", steps: [{ to: "/add-to-calendar-link-generator", label: "Add to calendar" }, { to: "/meeting-link-generator", label: "Meeting link" }, { to: "/google-maps-link-generator", label: "Directions" }, { to: "/social-share-link-generator", label: "Share links" }], why: "Give guests a one-click calendar entry, the join or venue details, and an easy way to share." },
+  { title: "Share a file or a video", steps: [{ to: "/google-drive-direct-link-generator", label: "Drive direct link" }, { to: "/direct-download-link-generator", label: "Dropbox & OneDrive" }, { to: "/youtube-link-generator", label: "YouTube timestamp" }, { to: "/iframe-embed-link-generator", label: "Embed code" }], why: "Convert share pages into direct downloads, or link to the exact moment of a video and embed it." },
+  { title: "Publish clean links on a website", steps: [{ to: "/slug-generator", label: "URL slug" }, { to: "/html-link-generator", label: "HTML link" }, { to: "/affiliate-link-generator", label: "Affiliate tag" }], why: "Readable URLs, correctly marked-up links, and tagged affiliate or referral URLs with the right rel attributes." },
+];
+
 const FEATURED = ["/whatsapp-link-generator", "/utm-link-generator", "/qr-code-link-generator", "/short-link-generator", "/google-review-link-generator", "/mailto-link-generator"]
   .map(toolByPath).filter((t) => !!t) as typeof TOOLS;
 
@@ -53,20 +62,35 @@ function Page() {
         </section>
       ))}
 
+      <section className="mt-14" aria-labelledby="workflows">
+        <h2 id="workflows" className="text-2xl md:text-3xl font-bold mb-2">Popular workflows</h2>
+        <p className="text-sm text-muted-foreground mb-5">Most links need more than one step. These combinations cover the common jobs.</p>
+        <ol className="grid md:grid-cols-2 gap-3">
+          {WORKFLOWS.map((w) => (
+            <li key={w.title} className="rounded-xl border border-border bg-card p-5 shadow-card">
+              <h3 className="font-bold mb-2">{w.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {w.steps.map((s, i) => (
+                  <span key={s.to}>
+                    {i > 0 && <span aria-hidden> → </span>}
+                    <Link to={s.to} className="text-primary font-semibold hover:underline">{s.label}</Link>
+                  </span>
+                ))}
+              </p>
+              <p className="text-sm text-foreground/80 leading-relaxed mt-2">{w.why}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section className="mt-14 text-base text-foreground/85 leading-relaxed space-y-4">
         <h2 className="text-2xl md:text-3xl font-bold">How these link generators work</h2>
         <p>
-          Every link here follows the format the platform documents itself. The tool takes plain input such as a phone number, a Place ID or a file ID,
-          applies the right percent-encoding, and shows the result next to a copy button. Nothing is stored, and the page runs without an account.
+          Every link here follows the format the platform documents itself. The tool takes plain input such as a phone number, a Place ID or a file URL,
+          applies the right percent-encoding, checks it, and shows the result next to a copy button and a test link. Links are built in your browser and no account is needed.
         </p>
         <p>
-          Common workflows combine tools: tag a landing page with the <Link to="/utm-link-generator" className="text-primary font-semibold hover:underline">UTM link generator</Link>,
-          shorten it with the <Link to="/short-link-generator" className="text-primary font-semibold hover:underline">short link generator</Link>, then print it with the{" "}
-          <Link to="/qr-code-link-generator" className="text-primary font-semibold hover:underline">QR code link generator</Link>. To collect reviews, build the link with the{" "}
-          <Link to="/google-review-link-generator" className="text-primary font-semibold hover:underline">Google review link generator</Link> and turn it into a QR code the same way.
-        </p>
-        <p>
-          Not sure who runs this? Read <Link to="/about" className="text-primary font-semibold hover:underline">about Businestools Links</Link>.
+          Not sure who runs this site? Read <Link to="/about" className="text-primary font-semibold hover:underline">about Businestools Links</Link>.
         </p>
       </section>
 
