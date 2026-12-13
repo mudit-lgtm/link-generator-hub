@@ -50,16 +50,8 @@ export const inputCls =
 /* -----------------------------------------------------------
  * Keyword highlighting (auto-bold)
  * --------------------------------------------------------- */
-function highlight(text: string, keywords?: string[]): ReactNode {
-  if (!keywords || keywords.length === 0) return text;
-  // Sort longest-first to prefer multi-word matches.
-  const sorted = [...keywords].sort((a, b) => b.length - a.length);
-  const escaped = sorted.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  const re = new RegExp(`(${escaped.join("|")})`, "ig");
-  const parts = text.split(re);
-  return parts.map((p, i) =>
-    re.test(p) ? <strong key={i} className="kw">{p}</strong> : <span key={i}>{p}</span>,
-  );
+function highlight(text: string, _keywords?: string[]): ReactNode {
+  return text;
 }
 
 export function FaqSection({ items, heading = "Frequently asked questions", keywords }: { items: { q: string; a: string }[]; heading?: string; keywords?: string[] }) {
@@ -159,23 +151,6 @@ export function AeoBlock({ question, answer, keywords }: { question: string; ans
   );
 }
 
-/* GEO (Generative Engine / local) block — US business-context examples */
-export function GeoBlock({ heading = "Real-world USA use cases", items, keywords }: { heading?: string; items: { who: string; how: string }[]; keywords?: string[] }) {
-  return (
-    <section className="mt-10">
-      <h2 className="text-xl md:text-2xl font-bold mb-4">{heading}</h2>
-      <div className="grid sm:grid-cols-2 gap-3">
-        {items.map((it, i) => (
-          <div key={i} className="rounded-xl border border-border bg-card p-4 shadow-card">
-            <p className="font-semibold text-foreground text-sm md:text-base mb-1">{it.who}</p>
-            <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">{highlight(it.how, keywords)}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 /* Worked example: concrete input -> concrete output rows, unique per tool */
 export function WorkedExample({
   heading = "Worked example",
@@ -232,22 +207,6 @@ export function Pitfalls({ heading = "Mistakes that break this link", items }: {
   );
 }
 
-export function ContextualLinks({ heading = "Related link generators", links }: { heading?: string; links: { to: string; anchor: string; blurb: string }[] }) {
-  return (
-    <section className="mt-12 rounded-2xl border border-border bg-card p-5 md:p-6 shadow-card">
-      <h2 className="text-lg md:text-xl font-bold mb-3">{heading}</h2>
-      <ul className="space-y-2 text-sm md:text-base">
-        {links.map((l) => (
-          <li key={l.to + l.anchor}>
-            <Link to={l.to} className="text-primary font-semibold hover:underline">{l.anchor}</Link>
-            <span className="text-muted-foreground"> — {l.blurb}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 export function Breadcrumbs({ trail }: { trail: { label: string; to?: string }[] }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-4 text-xs text-muted-foreground">
@@ -269,7 +228,8 @@ export function Breadcrumbs({ trail }: { trail: { label: string; to?: string }[]
 
 type Faq = { q: string; a: string };
 
-export const SITE_URL = "https://shortlink.businestools.online";
+import { SITE_URL } from "@/lib/tools";
+export { SITE_URL };
 
 function absoluteUrl(path: string) {
   return new URL(path, `${SITE_URL}/`).href;
@@ -298,7 +258,7 @@ export function buildSchemas({ name, description, url, faqs, breadcrumbs, extra 
       type: "application/ld+json",
       children: JSON.stringify({
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
+        "@type": "WebApplication",
         name, description,
         applicationCategory: "UtilitiesApplication",
         operatingSystem: "Web",
@@ -306,26 +266,6 @@ export function buildSchemas({ name, description, url, faqs, breadcrumbs, extra 
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         isAccessibleForFree: true,
         publisher: { "@type": "Organization", name: "Businestools Links", url: SITE_URL + "/" },
-      }),
-    },
-    {
-      type: "application/ld+json",
-      children: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      }),
-    },
-    {
-      type: "application/ld+json",
-      children: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        name, description, url: absoluteUrl(url),
       }),
     },
   ];
@@ -378,7 +318,7 @@ export function buildHead({ title, description, path, faqs, name, breadcrumbs, e
  * Generic per-tool form runner
  * --------------------------------------------------------- */
 export type FieldDef =
-  | { name: string; label: string; type: "text" | "url" | "email" | "tel" | "number"; placeholder?: string; default?: string; hint?: string }
+  | { name: string; label: string; type: "text" | "url" | "email" | "tel" | "number" | "datetime-local"; placeholder?: string; default?: string; hint?: string }
   | { name: string; label: string; type: "textarea"; placeholder?: string; default?: string; hint?: string; rows?: number }
   | { name: string; label: string; type: "select"; options: { value: string; label: string }[]; default?: string; hint?: string }
   | { name: string; label: string; type: "checkbox"; default?: boolean; hint?: string }
@@ -387,7 +327,7 @@ export type FieldDef =
 export type ToolFormProps = {
   fields: FieldDef[];
   build: (values: Record<string, any>) => string;
-  preview?: "image" | "audio" | "video" | "pdf" | "qr" | null;
+  preview?: "image" | "audio" | "video" | "pdf" | null;
   outputLabel?: string;
   multiline?: boolean;
 };
@@ -496,13 +436,6 @@ export function ToolForm({ fields, build, preview = null, outputLabel = "Generat
       {preview === "audio" && out && <audio controls src={out} className="mt-3 w-full" />}
       {preview === "video" && out && <video controls src={out} className="mt-3 w-full max-h-72 rounded-lg border border-border" />}
       {preview === "pdf" && out && <iframe src={out} title="PDF preview" className="mt-3 w-full h-72 rounded-lg border border-border" />}
-      {preview === "qr" && out && (
-        <img
-          src={`https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=${encodeURIComponent(out)}`}
-          alt="QR code preview"
-          className="mt-3 w-48 h-48 rounded-lg border border-border bg-white p-2"
-        />
-      )}
     </ToolCard>
   );
 }

@@ -1,72 +1,104 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ToolForm } from "@/components/tool-ui";
+import { ToolPage, toolHead, type ToolPageConfig } from "@/components/tool-page";
 
-import { ToolLayout } from "@/components/ToolLayout";
-import {
-  ToolHero, ToolCard, Field, inputCls, OutputBlock, HowToUse, FaqSection,
-  ContextualLinks, WorkedExample, Pitfalls, BackToHomeLink, Breadcrumbs, buildHead, AeoBlock, GeoBlock, ToolForm,
-} from "@/components/tool-ui";
-import { SEO } from "@/lib/seo-keywords";
-
-const KW = SEO["/direct-download-link-generator"]?.keywords ?? [];
-
-const FAQS = [{"q": "Does `download` work cross-origin?", "a": "Browsers only honor `download` for same-origin URLs or hosts that send a `Content-Disposition: attachment` header."}, {"q": "Can I rename the file on download?", "a": "Yes — set the `download` attribute to the desired filename."}, {"q": "What if I don't control the host?", "a": "You may need a tiny proxy that adds `Content-Disposition` headers, or host the file yourself."}, {"q": "Will this work on iOS Safari?", "a": "iOS handles `download` from same-origin URLs in recent versions; otherwise it opens in a new tab."}, {"q": "Can I track downloads?", "a": "Wrap the link with a Google Analytics event handler or use a redirect URL."}];
-const STEPS = ["Upload a file or paste an existing file URL.", "Optionally set a suggested filename.", "Copy the HTML snippet and paste it into your site, email or README.", "Test the snippet in a real browser to confirm it downloads."];
-const TITLE = "Direct Download Link Generator — Free Online Tool";
-const DESC = "Upload any file or paste a hosted URL to produce a copy-paste HTML snippet that forces the browser to download instead of preview.";
+const c: ToolPageConfig = {
+  path: "/direct-download-link-generator",
+  name: "Direct Download Link Generator",
+  title: "Direct Download Link Generator — Dropbox, OneDrive & Files",
+  description: "Convert Dropbox and OneDrive share links to direct download links, or wrap any file URL in download, image, audio, video and PDF embed code. Free.",
+  h1: "Direct Download Link Generator",
+  intro: "Turn a Dropbox or OneDrive share link into a link that downloads or embeds the file itself, or generate HTML for a download button, image, audio player, video player or PDF viewer.",
+  steps: ["Choose what you want: a converted direct link or HTML embed code.", "Paste the share link or the file URL.", "Copy the result. Test it in a private window to confirm it works without signing in."],
+  aeo: {
+    question: "How do I turn a Dropbox share link into a direct download link?",
+    answer: "Change dl=0 to dl=1 at the end of the Dropbox URL to force a download, or to raw=1 to serve the file itself for embedding. If the link has no dl parameter, add ?dl=1.",
+  },
+  sections: [
+    {
+      h2: "What this tool can and cannot do",
+      body: (
+        <>
+          <p>This tool never hosts files. It rewrites links to files you already host, so the file must be shared as "anyone with the link" on the original service.</p>
+          <p>Dropbox and OneDrive personal links can be converted reliably. Mega encrypts files in the browser, so it cannot produce a plain direct link. For Google Drive use the dedicated Google Drive direct link tool.</p>
+        </>
+      ),
+    },
+  ],
+  example: {
+    intro: "Typical conversions:",
+    rows: [
+      { input: "https://www.dropbox.com/s/abc123/report.pdf?dl=0", output: "https://www.dropbox.com/s/abc123/report.pdf?dl=1" },
+      { input: "Same link, embed mode", output: "https://www.dropbox.com/s/abc123/report.pdf?raw=1" },
+      { input: "https://1drv.ms/b/s!AbCd (OneDrive personal)", output: "https://api.onedrive.com/v1.0/shares/u!<encoded-link>/root/content" },
+    ],
+  },
+  pitfalls: [
+    { problem: "Converting a link that is still private", fix: "A direct link only works if the original share link opens without signing in. Check it in a private window." },
+    { problem: "Relying on the download attribute for other websites' files", fix: "Browsers ignore download on cross-origin links, so the file may open instead of saving. Host the file on your own domain or use the dl=1 style links." },
+    { problem: "Hotlinking a file that is large or heavily shared", fix: "Dropbox and OneDrive throttle direct traffic. Use proper hosting for files many people will fetch." },
+  ],
+  faqs: [
+    { q: "Can this create a link for a file on my computer?", a: "No. A shareable link needs the file to be hosted somewhere. Upload it to Dropbox, OneDrive, Drive or your own site first, then convert the link here." },
+    { q: "What happened to the image, audio, video and PDF link generators?", a: "They are merged here as the embed code options. A tool cannot produce a shareable link for a local file, but it can produce the correct HTML for a hosted one." },
+    { q: "Does a OneDrive for work or school link convert?", a: "Often not. The API trick works for personal OneDrive links; business links usually need a download.aspx URL from SharePoint." },
+  ],
+};
 
 export const Route = createFileRoute("/direct-download-link-generator")({
-  head: () => buildHead({
-    title: TITLE, description: DESC, path: "/direct-download-link-generator",
-    name: "Direct Download Link Generator", faqs: FAQS,
-    breadcrumbs: [{ name: "Link Generator", item: "/" }, { name: "Direct Download Link Generator", item: "/direct-download-link-generator" }],
-    extraSchemas: [{
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      name: "How to use the Direct Download Link Generator",
-      step: STEPS.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: `Step ${i + 1}`, text: s })),
-    }],
-  }),
+  head: () => toolHead(c),
   component: Page,
 });
 
+const esc = (s: string) => s.replace(/"/g, "&quot;");
+
 function Page() {
   return (
-    <ToolLayout>
-      <Breadcrumbs trail={[{ label: "Link Generator", to: "/" }, { label: "Direct Download Link Generator" }]} />
-      <ToolHero h1={"Direct Download Link Generator"} intro={"Upload any file or paste a hosted URL to produce a copy-paste HTML snippet that forces the browser to download instead of preview."} keywords={KW} />
-
+    <ToolPage c={c}>
       <ToolForm
-        fields={[{"name": "f", "label": "Upload a file", "type": "file", "accept": "*/*"}, {"name": "u", "label": "…or paste an existing file URL", "type": "url", "placeholder": "https://example.com/file.zip"}, {"name": "fname", "label": "Suggested download name", "type": "text", "placeholder": "file.zip"}]}
-        build={(v) => { const href=(v.f)||(v.u?String(v.u).trim():''); if(!href) return ''; const fn=v.fname?` download="${String(v.fname).replace(/"/g,'')}"`:' download'; return `<a href="${href}"${fn}>Download</a>`; }}
-        outputLabel="Force-download HTML snippet" multiline
+        fields={[
+          { name: "mode", label: "What do you want?", type: "select", default: "dropbox", options: [
+            { value: "dropbox", label: "Dropbox share link → direct download (dl=1)" },
+            { value: "dropbox-raw", label: "Dropbox share link → embeddable raw link (raw=1)" },
+            { value: "onedrive", label: "OneDrive personal link → direct download" },
+            { value: "download", label: "HTML download button for a file URL" },
+            { value: "image", label: "HTML image tag" },
+            { value: "audio", label: "HTML audio player" },
+            { value: "video", label: "HTML video player" },
+            { value: "pdf", label: "HTML PDF viewer (iframe)" },
+          ] },
+          { name: "u", label: "Share link or file URL", type: "url", placeholder: "https://www.dropbox.com/s/abc123/report.pdf?dl=0" },
+          { name: "label", label: "Button text or alt text / title (for HTML modes)", type: "text", default: "Download" },
+        ]}
+        build={(v) => {
+          const u = String(v.u || "").trim();
+          if (!u) return "";
+          const label = esc(String(v.label || "File"));
+          switch (v.mode) {
+            case "dropbox":
+            case "dropbox-raw": {
+              try {
+                const url = new URL(u);
+                if (!/dropbox\.com$/.test(url.hostname)) return "";
+                url.searchParams.delete("dl"); url.searchParams.delete("raw");
+                url.searchParams.set(v.mode === "dropbox" ? "dl" : "raw", "1");
+                return url.toString();
+              } catch { return ""; }
+            }
+            case "onedrive": {
+              if (!/^https:\/\/(1drv\.ms|onedrive\.live\.com)\//.test(u)) return "";
+              const b64 = btoa(u).replace(/=+$/, "").replace(/\//g, "_").replace(/\+/g, "-");
+              return `https://api.onedrive.com/v1.0/shares/u!${b64}/root/content`;
+            }
+            case "image": return `<img src="${esc(u)}" alt="${label}" loading="lazy" style="max-width:100%;height:auto">`;
+            case "audio": return `<audio controls preload="none" src="${esc(u)}"></audio>`;
+            case "video": return `<video controls preload="metadata" src="${esc(u)}" style="max-width:100%"></video>`;
+            case "pdf": return `<iframe src="${esc(u)}#view=FitH" title="${label}" width="100%" height="600" loading="lazy"></iframe>`;
+            default: return `<a href="${esc(u)}" download>${label}</a>`;
+          }
+        }}
+        multiline
       />
-
-      <HowToUse heading={"How to use the direct download link generator"} steps={STEPS} />
-
-      <AeoBlock
-        question={"How do I force a file to download instead of opening?"}
-        answer={"Use an `<a href=\"file.ext\" download=\"file.ext\">` tag. The `download` attribute tells the browser to save the file rather than open it inline."}
-        keywords={KW}
-      />
-
-      <GeoBlock
-        heading={"USA use cases"}
-        keywords={KW}
-        items={[{"who": "Marketer in Austin, TX", "how": "Adds download attributes to lead-magnet links so PDFs save to disk."}, {"who": "Studio in LA, CA", "how": "Delivers WAV stems with a save-to-disk default."}, {"who": "SaaS founder in Boston, MA", "how": "Distributes desktop installers with stable download URLs."}, {"who": "Nonprofit in Chicago, IL", "how": "Shares branded report PDFs that download with a friendly filename."}]}
-      />
-
-      <WorkedExample intro={"The same file, hosted three ways, converted to a link that downloads on click."} rows={[{"input": "Dropbox \u2026?dl=0 share link", "output": "Same URL with dl=1 \u2014 downloads instead of opening the preview page"}, {"input": "OneDrive share link", "output": "\u2026?download=1 appended to the share URL"}, {"input": "Your own server", "output": "No URL change needed \u2014 send Content-Disposition: attachment instead"}]} note={"On a host you control, the header is the correct fix; query-string tricks only exist because consumer cloud drives insist on a preview page."} />
-
-      <Pitfalls items={[{"problem": "Expiring share links", "fix": "Consumer drives rotate links when sharing settings change. Re-check any link you printed or emailed in bulk."}, {"problem": "Bandwidth caps", "fix": "Dropbox and OneDrive suspend links that get heavy traffic. Anything above light sharing belongs on real hosting."}, {"problem": "Downloading executables from a share link", "fix": "Browsers and mail filters flag them. Zip the file or publish a checksum alongside."}, {"problem": "Assuming mobile behaves the same", "fix": "iOS Safari opens many file types in a viewer regardless of the link; note that for mobile users."}]} />
-
-      <FaqSection items={FAQS} keywords={KW} heading={"FAQ"} />
-
-      <ContextualLinks
-        heading="Related link generators"
-        links={[{"to": "/pdf-link-generator", "anchor": "PDF Link Generator", "blurb": "Build direct download links for PDF files."}, {"to": "/google-drive-direct-link-generator", "anchor": "Google Drive Direct Link Generator", "blurb": "Convert Google Drive shares to direct downloads."}, {"to": "/direct-download-link-generator", "anchor": "Dropbox Direct Link Generator", "blurb": "Force-download URLs for any hosted file."}, {"to": "/short-link-generator", "anchor": "Short Link Generator", "blurb": "Free short link & tiny URL generator with custom alias."}]}
-      />
-
-      <BackToHomeLink />
-    </ToolLayout>
+    </ToolPage>
   );
 }

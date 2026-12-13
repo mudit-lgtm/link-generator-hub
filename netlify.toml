@@ -5,3 +5,226 @@
 
 [build.environment]
   NITRO_PRESET = "netlify"
+
+# Permanent redirects for merged / retired pages (keeps link equity)
+[[redirects]]
+  from = "/cashapp-link-generator"
+  to = "/payment-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/paypal-me-link-generator"
+  to = "/payment-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/venmo-link-generator"
+  to = "/payment-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/upi-link-generator"
+  to = "/payment-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/deep-link-link-generator"
+  to = "/app-store-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/play-store-link-generator"
+  to = "/app-store-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/dropbox-direct-link-generator"
+  to = "/direct-download-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/mega-link-generator"
+  to = "/direct-download-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/onedrive-direct-link-generator"
+  to = "/direct-download-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/premium-link-generator"
+  to = "/direct-download-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/image-link-generator"
+  to = "/direct-download-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/audio-link-generator"
+  to = "/direct-download-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/video-link-generator"
+  to = "/direct-download-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pdf-link-generator"
+  to = "/direct-download-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/facetime-link-generator"
+  to = "/sms-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tel-link-generator"
+  to = "/sms-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gmail-compose-link-generator"
+  to = "/mailto-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/unsubscribe-link-generator"
+  to = "/mailto-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pinterest-share-link-generator"
+  to = "/social-share-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/facebook-share-link-generator"
+  to = "/social-share-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/twitter-share-link-generator"
+  to = "/social-share-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/reddit-share-link-generator"
+  to = "/social-share-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tinyurl-link-generator"
+  to = "/short-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/anchor-link-generator"
+  to = "/html-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/referral-link-generator"
+  to = "/affiliate-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/instagram-link-generator"
+  to = "/social-profile-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tiktok-link-generator"
+  to = "/social-profile-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/telegram-link-generator"
+  to = "/social-profile-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/linkedin-link-generator"
+  to = "/social-profile-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/discord-invite-link-generator"
+  to = "/social-profile-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/spotify-link-generator"
+  to = "/social-profile-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/zoom-meeting-link-generator"
+  to = "/meeting-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/google-meet-link-generator"
+  to = "/meeting-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/teams-meeting-link-generator"
+  to = "/meeting-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calendly-link-generator"
+  to = "/meeting-link-generator"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/rickroll-link-generator"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/qa"
+  to = "/"
+  status = 301
+  force = true

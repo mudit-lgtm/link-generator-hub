@@ -9,73 +9,33 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ZoomMeetingLinkGeneratorRouteImport } from './routes/zoom-meeting-link-generator'
 import { Route as YoutubeLinkGeneratorRouteImport } from './routes/youtube-link-generator'
 import { Route as WhatsappLinkGeneratorRouteImport } from './routes/whatsapp-link-generator'
-import { Route as VideoLinkGeneratorRouteImport } from './routes/video-link-generator'
-import { Route as VenmoLinkGeneratorRouteImport } from './routes/venmo-link-generator'
 import { Route as UtmLinkGeneratorRouteImport } from './routes/utm-link-generator'
-import { Route as UpiLinkGeneratorRouteImport } from './routes/upi-link-generator'
-import { Route as UnsubscribeLinkGeneratorRouteImport } from './routes/unsubscribe-link-generator'
-import { Route as TwitterShareLinkGeneratorRouteImport } from './routes/twitter-share-link-generator'
-import { Route as TinyurlLinkGeneratorRouteImport } from './routes/tinyurl-link-generator'
-import { Route as TiktokLinkGeneratorRouteImport } from './routes/tiktok-link-generator'
-import { Route as TelegramLinkGeneratorRouteImport } from './routes/telegram-link-generator'
-import { Route as TelLinkGeneratorRouteImport } from './routes/tel-link-generator'
-import { Route as TeamsMeetingLinkGeneratorRouteImport } from './routes/teams-meeting-link-generator'
-import { Route as SpotifyLinkGeneratorRouteImport } from './routes/spotify-link-generator'
+import { Route as SocialShareLinkGeneratorRouteImport } from './routes/social-share-link-generator'
+import { Route as SocialProfileLinkGeneratorRouteImport } from './routes/social-profile-link-generator'
 import { Route as SmsLinkGeneratorRouteImport } from './routes/sms-link-generator'
 import { Route as SlugGeneratorRouteImport } from './routes/slug-generator'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShortLinkGeneratorRouteImport } from './routes/short-link-generator'
-import { Route as RickrollLinkGeneratorRouteImport } from './routes/rickroll-link-generator'
-import { Route as ReferralLinkGeneratorRouteImport } from './routes/referral-link-generator'
-import { Route as RedditShareLinkGeneratorRouteImport } from './routes/reddit-share-link-generator'
 import { Route as QrCodeLinkGeneratorRouteImport } from './routes/qr-code-link-generator'
-import { Route as QaRouteImport } from './routes/qa'
-import { Route as PremiumLinkGeneratorRouteImport } from './routes/premium-link-generator'
-import { Route as PlayStoreLinkGeneratorRouteImport } from './routes/play-store-link-generator'
-import { Route as PinterestShareLinkGeneratorRouteImport } from './routes/pinterest-share-link-generator'
-import { Route as PdfLinkGeneratorRouteImport } from './routes/pdf-link-generator'
-import { Route as PaypalMeLinkGeneratorRouteImport } from './routes/paypal-me-link-generator'
 import { Route as PaymentLinkGeneratorRouteImport } from './routes/payment-link-generator'
-import { Route as OnedriveDirectLinkGeneratorRouteImport } from './routes/onedrive-direct-link-generator'
-import { Route as MegaLinkGeneratorRouteImport } from './routes/mega-link-generator'
+import { Route as MeetingLinkGeneratorRouteImport } from './routes/meeting-link-generator'
 import { Route as MailtoLinkGeneratorRouteImport } from './routes/mailto-link-generator'
 import { Route as MagnetLinkGeneratorRouteImport } from './routes/magnet-link-generator'
-import { Route as LinkedinLinkGeneratorRouteImport } from './routes/linkedin-link-generator'
-import { Route as InstagramLinkGeneratorRouteImport } from './routes/instagram-link-generator'
-import { Route as ImageLinkGeneratorRouteImport } from './routes/image-link-generator'
 import { Route as IframeEmbedLinkGeneratorRouteImport } from './routes/iframe-embed-link-generator'
 import { Route as HtmlLinkGeneratorRouteImport } from './routes/html-link-generator'
 import { Route as GoogleReviewLinkGeneratorRouteImport } from './routes/google-review-link-generator'
-import { Route as GoogleMeetLinkGeneratorRouteImport } from './routes/google-meet-link-generator'
 import { Route as GoogleMapsLinkGeneratorRouteImport } from './routes/google-maps-link-generator'
 import { Route as GoogleDriveDirectLinkGeneratorRouteImport } from './routes/google-drive-direct-link-generator'
-import { Route as GmailComposeLinkGeneratorRouteImport } from './routes/gmail-compose-link-generator'
-import { Route as FacetimeLinkGeneratorRouteImport } from './routes/facetime-link-generator'
-import { Route as FacebookShareLinkGeneratorRouteImport } from './routes/facebook-share-link-generator'
 import { Route as EmailSignatureLinkGeneratorRouteImport } from './routes/email-signature-link-generator'
-import { Route as DropboxDirectLinkGeneratorRouteImport } from './routes/dropbox-direct-link-generator'
-import { Route as DiscordInviteLinkGeneratorRouteImport } from './routes/discord-invite-link-generator'
 import { Route as DirectDownloadLinkGeneratorRouteImport } from './routes/direct-download-link-generator'
-import { Route as DeepLinkGeneratorRouteImport } from './routes/deep-link-generator'
-import { Route as CashappLinkGeneratorRouteImport } from './routes/cashapp-link-generator'
-import { Route as CalendlyLinkGeneratorRouteImport } from './routes/calendly-link-generator'
-import { Route as AudioLinkGeneratorRouteImport } from './routes/audio-link-generator'
 import { Route as AppStoreLinkGeneratorRouteImport } from './routes/app-store-link-generator'
-import { Route as AnchorLinkGeneratorRouteImport } from './routes/anchor-link-generator'
 import { Route as AffiliateLinkGeneratorRouteImport } from './routes/affiliate-link-generator'
 import { Route as AddToCalendarLinkGeneratorRouteImport } from './routes/add-to-calendar-link-generator'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
-const ZoomMeetingLinkGeneratorRoute =
-  ZoomMeetingLinkGeneratorRouteImport.update({
-    id: '/zoom-meeting-link-generator',
-    path: '/zoom-meeting-link-generator',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const YoutubeLinkGeneratorRoute = YoutubeLinkGeneratorRouteImport.update({
   id: '/youtube-link-generator',
   path: '/youtube-link-generator',
@@ -86,69 +46,23 @@ const WhatsappLinkGeneratorRoute = WhatsappLinkGeneratorRouteImport.update({
   path: '/whatsapp-link-generator',
   getParentRoute: () => rootRouteImport,
 } as any)
-const VideoLinkGeneratorRoute = VideoLinkGeneratorRouteImport.update({
-  id: '/video-link-generator',
-  path: '/video-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const VenmoLinkGeneratorRoute = VenmoLinkGeneratorRouteImport.update({
-  id: '/venmo-link-generator',
-  path: '/venmo-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const UtmLinkGeneratorRoute = UtmLinkGeneratorRouteImport.update({
   id: '/utm-link-generator',
   path: '/utm-link-generator',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UpiLinkGeneratorRoute = UpiLinkGeneratorRouteImport.update({
-  id: '/upi-link-generator',
-  path: '/upi-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UnsubscribeLinkGeneratorRoute =
-  UnsubscribeLinkGeneratorRouteImport.update({
-    id: '/unsubscribe-link-generator',
-    path: '/unsubscribe-link-generator',
+const SocialShareLinkGeneratorRoute =
+  SocialShareLinkGeneratorRouteImport.update({
+    id: '/social-share-link-generator',
+    path: '/social-share-link-generator',
     getParentRoute: () => rootRouteImport,
   } as any)
-const TwitterShareLinkGeneratorRoute =
-  TwitterShareLinkGeneratorRouteImport.update({
-    id: '/twitter-share-link-generator',
-    path: '/twitter-share-link-generator',
+const SocialProfileLinkGeneratorRoute =
+  SocialProfileLinkGeneratorRouteImport.update({
+    id: '/social-profile-link-generator',
+    path: '/social-profile-link-generator',
     getParentRoute: () => rootRouteImport,
   } as any)
-const TinyurlLinkGeneratorRoute = TinyurlLinkGeneratorRouteImport.update({
-  id: '/tinyurl-link-generator',
-  path: '/tinyurl-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TiktokLinkGeneratorRoute = TiktokLinkGeneratorRouteImport.update({
-  id: '/tiktok-link-generator',
-  path: '/tiktok-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TelegramLinkGeneratorRoute = TelegramLinkGeneratorRouteImport.update({
-  id: '/telegram-link-generator',
-  path: '/telegram-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TelLinkGeneratorRoute = TelLinkGeneratorRouteImport.update({
-  id: '/tel-link-generator',
-  path: '/tel-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TeamsMeetingLinkGeneratorRoute =
-  TeamsMeetingLinkGeneratorRouteImport.update({
-    id: '/teams-meeting-link-generator',
-    path: '/teams-meeting-link-generator',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const SpotifyLinkGeneratorRoute = SpotifyLinkGeneratorRouteImport.update({
-  id: '/spotify-link-generator',
-  path: '/spotify-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SmsLinkGeneratorRoute = SmsLinkGeneratorRouteImport.update({
   id: '/sms-link-generator',
   path: '/sms-link-generator',
@@ -169,56 +83,9 @@ const ShortLinkGeneratorRoute = ShortLinkGeneratorRouteImport.update({
   path: '/short-link-generator',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RickrollLinkGeneratorRoute = RickrollLinkGeneratorRouteImport.update({
-  id: '/rickroll-link-generator',
-  path: '/rickroll-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReferralLinkGeneratorRoute = ReferralLinkGeneratorRouteImport.update({
-  id: '/referral-link-generator',
-  path: '/referral-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RedditShareLinkGeneratorRoute =
-  RedditShareLinkGeneratorRouteImport.update({
-    id: '/reddit-share-link-generator',
-    path: '/reddit-share-link-generator',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const QrCodeLinkGeneratorRoute = QrCodeLinkGeneratorRouteImport.update({
   id: '/qr-code-link-generator',
   path: '/qr-code-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const QaRoute = QaRouteImport.update({
-  id: '/qa',
-  path: '/qa',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PremiumLinkGeneratorRoute = PremiumLinkGeneratorRouteImport.update({
-  id: '/premium-link-generator',
-  path: '/premium-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PlayStoreLinkGeneratorRoute = PlayStoreLinkGeneratorRouteImport.update({
-  id: '/play-store-link-generator',
-  path: '/play-store-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PinterestShareLinkGeneratorRoute =
-  PinterestShareLinkGeneratorRouteImport.update({
-    id: '/pinterest-share-link-generator',
-    path: '/pinterest-share-link-generator',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const PdfLinkGeneratorRoute = PdfLinkGeneratorRouteImport.update({
-  id: '/pdf-link-generator',
-  path: '/pdf-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PaypalMeLinkGeneratorRoute = PaypalMeLinkGeneratorRouteImport.update({
-  id: '/paypal-me-link-generator',
-  path: '/paypal-me-link-generator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PaymentLinkGeneratorRoute = PaymentLinkGeneratorRouteImport.update({
@@ -226,15 +93,9 @@ const PaymentLinkGeneratorRoute = PaymentLinkGeneratorRouteImport.update({
   path: '/payment-link-generator',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OnedriveDirectLinkGeneratorRoute =
-  OnedriveDirectLinkGeneratorRouteImport.update({
-    id: '/onedrive-direct-link-generator',
-    path: '/onedrive-direct-link-generator',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const MegaLinkGeneratorRoute = MegaLinkGeneratorRouteImport.update({
-  id: '/mega-link-generator',
-  path: '/mega-link-generator',
+const MeetingLinkGeneratorRoute = MeetingLinkGeneratorRouteImport.update({
+  id: '/meeting-link-generator',
+  path: '/meeting-link-generator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MailtoLinkGeneratorRoute = MailtoLinkGeneratorRouteImport.update({
@@ -245,21 +106,6 @@ const MailtoLinkGeneratorRoute = MailtoLinkGeneratorRouteImport.update({
 const MagnetLinkGeneratorRoute = MagnetLinkGeneratorRouteImport.update({
   id: '/magnet-link-generator',
   path: '/magnet-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LinkedinLinkGeneratorRoute = LinkedinLinkGeneratorRouteImport.update({
-  id: '/linkedin-link-generator',
-  path: '/linkedin-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InstagramLinkGeneratorRoute = InstagramLinkGeneratorRouteImport.update({
-  id: '/instagram-link-generator',
-  path: '/instagram-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ImageLinkGeneratorRoute = ImageLinkGeneratorRouteImport.update({
-  id: '/image-link-generator',
-  path: '/image-link-generator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IframeEmbedLinkGeneratorRoute =
@@ -279,11 +125,6 @@ const GoogleReviewLinkGeneratorRoute =
     path: '/google-review-link-generator',
     getParentRoute: () => rootRouteImport,
   } as any)
-const GoogleMeetLinkGeneratorRoute = GoogleMeetLinkGeneratorRouteImport.update({
-  id: '/google-meet-link-generator',
-  path: '/google-meet-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const GoogleMapsLinkGeneratorRoute = GoogleMapsLinkGeneratorRouteImport.update({
   id: '/google-maps-link-generator',
   path: '/google-maps-link-generator',
@@ -295,39 +136,10 @@ const GoogleDriveDirectLinkGeneratorRoute =
     path: '/google-drive-direct-link-generator',
     getParentRoute: () => rootRouteImport,
   } as any)
-const GmailComposeLinkGeneratorRoute =
-  GmailComposeLinkGeneratorRouteImport.update({
-    id: '/gmail-compose-link-generator',
-    path: '/gmail-compose-link-generator',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const FacetimeLinkGeneratorRoute = FacetimeLinkGeneratorRouteImport.update({
-  id: '/facetime-link-generator',
-  path: '/facetime-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FacebookShareLinkGeneratorRoute =
-  FacebookShareLinkGeneratorRouteImport.update({
-    id: '/facebook-share-link-generator',
-    path: '/facebook-share-link-generator',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const EmailSignatureLinkGeneratorRoute =
   EmailSignatureLinkGeneratorRouteImport.update({
     id: '/email-signature-link-generator',
     path: '/email-signature-link-generator',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const DropboxDirectLinkGeneratorRoute =
-  DropboxDirectLinkGeneratorRouteImport.update({
-    id: '/dropbox-direct-link-generator',
-    path: '/dropbox-direct-link-generator',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const DiscordInviteLinkGeneratorRoute =
-  DiscordInviteLinkGeneratorRouteImport.update({
-    id: '/discord-invite-link-generator',
-    path: '/discord-invite-link-generator',
     getParentRoute: () => rootRouteImport,
   } as any)
 const DirectDownloadLinkGeneratorRoute =
@@ -336,34 +148,9 @@ const DirectDownloadLinkGeneratorRoute =
     path: '/direct-download-link-generator',
     getParentRoute: () => rootRouteImport,
   } as any)
-const DeepLinkGeneratorRoute = DeepLinkGeneratorRouteImport.update({
-  id: '/deep-link-generator',
-  path: '/deep-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CashappLinkGeneratorRoute = CashappLinkGeneratorRouteImport.update({
-  id: '/cashapp-link-generator',
-  path: '/cashapp-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CalendlyLinkGeneratorRoute = CalendlyLinkGeneratorRouteImport.update({
-  id: '/calendly-link-generator',
-  path: '/calendly-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AudioLinkGeneratorRoute = AudioLinkGeneratorRouteImport.update({
-  id: '/audio-link-generator',
-  path: '/audio-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AppStoreLinkGeneratorRoute = AppStoreLinkGeneratorRouteImport.update({
   id: '/app-store-link-generator',
   path: '/app-store-link-generator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AnchorLinkGeneratorRoute = AnchorLinkGeneratorRouteImport.update({
-  id: '/anchor-link-generator',
-  path: '/anchor-link-generator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AffiliateLinkGeneratorRoute = AffiliateLinkGeneratorRouteImport.update({
@@ -393,124 +180,56 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/add-to-calendar-link-generator': typeof AddToCalendarLinkGeneratorRoute
   '/affiliate-link-generator': typeof AffiliateLinkGeneratorRoute
-  '/anchor-link-generator': typeof AnchorLinkGeneratorRoute
   '/app-store-link-generator': typeof AppStoreLinkGeneratorRoute
-  '/audio-link-generator': typeof AudioLinkGeneratorRoute
-  '/calendly-link-generator': typeof CalendlyLinkGeneratorRoute
-  '/cashapp-link-generator': typeof CashappLinkGeneratorRoute
-  '/deep-link-generator': typeof DeepLinkGeneratorRoute
   '/direct-download-link-generator': typeof DirectDownloadLinkGeneratorRoute
-  '/discord-invite-link-generator': typeof DiscordInviteLinkGeneratorRoute
-  '/dropbox-direct-link-generator': typeof DropboxDirectLinkGeneratorRoute
   '/email-signature-link-generator': typeof EmailSignatureLinkGeneratorRoute
-  '/facebook-share-link-generator': typeof FacebookShareLinkGeneratorRoute
-  '/facetime-link-generator': typeof FacetimeLinkGeneratorRoute
-  '/gmail-compose-link-generator': typeof GmailComposeLinkGeneratorRoute
   '/google-drive-direct-link-generator': typeof GoogleDriveDirectLinkGeneratorRoute
   '/google-maps-link-generator': typeof GoogleMapsLinkGeneratorRoute
-  '/google-meet-link-generator': typeof GoogleMeetLinkGeneratorRoute
   '/google-review-link-generator': typeof GoogleReviewLinkGeneratorRoute
   '/html-link-generator': typeof HtmlLinkGeneratorRoute
   '/iframe-embed-link-generator': typeof IframeEmbedLinkGeneratorRoute
-  '/image-link-generator': typeof ImageLinkGeneratorRoute
-  '/instagram-link-generator': typeof InstagramLinkGeneratorRoute
-  '/linkedin-link-generator': typeof LinkedinLinkGeneratorRoute
   '/magnet-link-generator': typeof MagnetLinkGeneratorRoute
   '/mailto-link-generator': typeof MailtoLinkGeneratorRoute
-  '/mega-link-generator': typeof MegaLinkGeneratorRoute
-  '/onedrive-direct-link-generator': typeof OnedriveDirectLinkGeneratorRoute
+  '/meeting-link-generator': typeof MeetingLinkGeneratorRoute
   '/payment-link-generator': typeof PaymentLinkGeneratorRoute
-  '/paypal-me-link-generator': typeof PaypalMeLinkGeneratorRoute
-  '/pdf-link-generator': typeof PdfLinkGeneratorRoute
-  '/pinterest-share-link-generator': typeof PinterestShareLinkGeneratorRoute
-  '/play-store-link-generator': typeof PlayStoreLinkGeneratorRoute
-  '/premium-link-generator': typeof PremiumLinkGeneratorRoute
-  '/qa': typeof QaRoute
   '/qr-code-link-generator': typeof QrCodeLinkGeneratorRoute
-  '/reddit-share-link-generator': typeof RedditShareLinkGeneratorRoute
-  '/referral-link-generator': typeof ReferralLinkGeneratorRoute
-  '/rickroll-link-generator': typeof RickrollLinkGeneratorRoute
   '/short-link-generator': typeof ShortLinkGeneratorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slug-generator': typeof SlugGeneratorRoute
   '/sms-link-generator': typeof SmsLinkGeneratorRoute
-  '/spotify-link-generator': typeof SpotifyLinkGeneratorRoute
-  '/teams-meeting-link-generator': typeof TeamsMeetingLinkGeneratorRoute
-  '/tel-link-generator': typeof TelLinkGeneratorRoute
-  '/telegram-link-generator': typeof TelegramLinkGeneratorRoute
-  '/tiktok-link-generator': typeof TiktokLinkGeneratorRoute
-  '/tinyurl-link-generator': typeof TinyurlLinkGeneratorRoute
-  '/twitter-share-link-generator': typeof TwitterShareLinkGeneratorRoute
-  '/unsubscribe-link-generator': typeof UnsubscribeLinkGeneratorRoute
-  '/upi-link-generator': typeof UpiLinkGeneratorRoute
+  '/social-profile-link-generator': typeof SocialProfileLinkGeneratorRoute
+  '/social-share-link-generator': typeof SocialShareLinkGeneratorRoute
   '/utm-link-generator': typeof UtmLinkGeneratorRoute
-  '/venmo-link-generator': typeof VenmoLinkGeneratorRoute
-  '/video-link-generator': typeof VideoLinkGeneratorRoute
   '/whatsapp-link-generator': typeof WhatsappLinkGeneratorRoute
   '/youtube-link-generator': typeof YoutubeLinkGeneratorRoute
-  '/zoom-meeting-link-generator': typeof ZoomMeetingLinkGeneratorRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/add-to-calendar-link-generator': typeof AddToCalendarLinkGeneratorRoute
   '/affiliate-link-generator': typeof AffiliateLinkGeneratorRoute
-  '/anchor-link-generator': typeof AnchorLinkGeneratorRoute
   '/app-store-link-generator': typeof AppStoreLinkGeneratorRoute
-  '/audio-link-generator': typeof AudioLinkGeneratorRoute
-  '/calendly-link-generator': typeof CalendlyLinkGeneratorRoute
-  '/cashapp-link-generator': typeof CashappLinkGeneratorRoute
-  '/deep-link-generator': typeof DeepLinkGeneratorRoute
   '/direct-download-link-generator': typeof DirectDownloadLinkGeneratorRoute
-  '/discord-invite-link-generator': typeof DiscordInviteLinkGeneratorRoute
-  '/dropbox-direct-link-generator': typeof DropboxDirectLinkGeneratorRoute
   '/email-signature-link-generator': typeof EmailSignatureLinkGeneratorRoute
-  '/facebook-share-link-generator': typeof FacebookShareLinkGeneratorRoute
-  '/facetime-link-generator': typeof FacetimeLinkGeneratorRoute
-  '/gmail-compose-link-generator': typeof GmailComposeLinkGeneratorRoute
   '/google-drive-direct-link-generator': typeof GoogleDriveDirectLinkGeneratorRoute
   '/google-maps-link-generator': typeof GoogleMapsLinkGeneratorRoute
-  '/google-meet-link-generator': typeof GoogleMeetLinkGeneratorRoute
   '/google-review-link-generator': typeof GoogleReviewLinkGeneratorRoute
   '/html-link-generator': typeof HtmlLinkGeneratorRoute
   '/iframe-embed-link-generator': typeof IframeEmbedLinkGeneratorRoute
-  '/image-link-generator': typeof ImageLinkGeneratorRoute
-  '/instagram-link-generator': typeof InstagramLinkGeneratorRoute
-  '/linkedin-link-generator': typeof LinkedinLinkGeneratorRoute
   '/magnet-link-generator': typeof MagnetLinkGeneratorRoute
   '/mailto-link-generator': typeof MailtoLinkGeneratorRoute
-  '/mega-link-generator': typeof MegaLinkGeneratorRoute
-  '/onedrive-direct-link-generator': typeof OnedriveDirectLinkGeneratorRoute
+  '/meeting-link-generator': typeof MeetingLinkGeneratorRoute
   '/payment-link-generator': typeof PaymentLinkGeneratorRoute
-  '/paypal-me-link-generator': typeof PaypalMeLinkGeneratorRoute
-  '/pdf-link-generator': typeof PdfLinkGeneratorRoute
-  '/pinterest-share-link-generator': typeof PinterestShareLinkGeneratorRoute
-  '/play-store-link-generator': typeof PlayStoreLinkGeneratorRoute
-  '/premium-link-generator': typeof PremiumLinkGeneratorRoute
-  '/qa': typeof QaRoute
   '/qr-code-link-generator': typeof QrCodeLinkGeneratorRoute
-  '/reddit-share-link-generator': typeof RedditShareLinkGeneratorRoute
-  '/referral-link-generator': typeof ReferralLinkGeneratorRoute
-  '/rickroll-link-generator': typeof RickrollLinkGeneratorRoute
   '/short-link-generator': typeof ShortLinkGeneratorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slug-generator': typeof SlugGeneratorRoute
   '/sms-link-generator': typeof SmsLinkGeneratorRoute
-  '/spotify-link-generator': typeof SpotifyLinkGeneratorRoute
-  '/teams-meeting-link-generator': typeof TeamsMeetingLinkGeneratorRoute
-  '/tel-link-generator': typeof TelLinkGeneratorRoute
-  '/telegram-link-generator': typeof TelegramLinkGeneratorRoute
-  '/tiktok-link-generator': typeof TiktokLinkGeneratorRoute
-  '/tinyurl-link-generator': typeof TinyurlLinkGeneratorRoute
-  '/twitter-share-link-generator': typeof TwitterShareLinkGeneratorRoute
-  '/unsubscribe-link-generator': typeof UnsubscribeLinkGeneratorRoute
-  '/upi-link-generator': typeof UpiLinkGeneratorRoute
+  '/social-profile-link-generator': typeof SocialProfileLinkGeneratorRoute
+  '/social-share-link-generator': typeof SocialShareLinkGeneratorRoute
   '/utm-link-generator': typeof UtmLinkGeneratorRoute
-  '/venmo-link-generator': typeof VenmoLinkGeneratorRoute
-  '/video-link-generator': typeof VideoLinkGeneratorRoute
   '/whatsapp-link-generator': typeof WhatsappLinkGeneratorRoute
   '/youtube-link-generator': typeof YoutubeLinkGeneratorRoute
-  '/zoom-meeting-link-generator': typeof ZoomMeetingLinkGeneratorRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -518,62 +237,28 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/add-to-calendar-link-generator': typeof AddToCalendarLinkGeneratorRoute
   '/affiliate-link-generator': typeof AffiliateLinkGeneratorRoute
-  '/anchor-link-generator': typeof AnchorLinkGeneratorRoute
   '/app-store-link-generator': typeof AppStoreLinkGeneratorRoute
-  '/audio-link-generator': typeof AudioLinkGeneratorRoute
-  '/calendly-link-generator': typeof CalendlyLinkGeneratorRoute
-  '/cashapp-link-generator': typeof CashappLinkGeneratorRoute
-  '/deep-link-generator': typeof DeepLinkGeneratorRoute
   '/direct-download-link-generator': typeof DirectDownloadLinkGeneratorRoute
-  '/discord-invite-link-generator': typeof DiscordInviteLinkGeneratorRoute
-  '/dropbox-direct-link-generator': typeof DropboxDirectLinkGeneratorRoute
   '/email-signature-link-generator': typeof EmailSignatureLinkGeneratorRoute
-  '/facebook-share-link-generator': typeof FacebookShareLinkGeneratorRoute
-  '/facetime-link-generator': typeof FacetimeLinkGeneratorRoute
-  '/gmail-compose-link-generator': typeof GmailComposeLinkGeneratorRoute
   '/google-drive-direct-link-generator': typeof GoogleDriveDirectLinkGeneratorRoute
   '/google-maps-link-generator': typeof GoogleMapsLinkGeneratorRoute
-  '/google-meet-link-generator': typeof GoogleMeetLinkGeneratorRoute
   '/google-review-link-generator': typeof GoogleReviewLinkGeneratorRoute
   '/html-link-generator': typeof HtmlLinkGeneratorRoute
   '/iframe-embed-link-generator': typeof IframeEmbedLinkGeneratorRoute
-  '/image-link-generator': typeof ImageLinkGeneratorRoute
-  '/instagram-link-generator': typeof InstagramLinkGeneratorRoute
-  '/linkedin-link-generator': typeof LinkedinLinkGeneratorRoute
   '/magnet-link-generator': typeof MagnetLinkGeneratorRoute
   '/mailto-link-generator': typeof MailtoLinkGeneratorRoute
-  '/mega-link-generator': typeof MegaLinkGeneratorRoute
-  '/onedrive-direct-link-generator': typeof OnedriveDirectLinkGeneratorRoute
+  '/meeting-link-generator': typeof MeetingLinkGeneratorRoute
   '/payment-link-generator': typeof PaymentLinkGeneratorRoute
-  '/paypal-me-link-generator': typeof PaypalMeLinkGeneratorRoute
-  '/pdf-link-generator': typeof PdfLinkGeneratorRoute
-  '/pinterest-share-link-generator': typeof PinterestShareLinkGeneratorRoute
-  '/play-store-link-generator': typeof PlayStoreLinkGeneratorRoute
-  '/premium-link-generator': typeof PremiumLinkGeneratorRoute
-  '/qa': typeof QaRoute
   '/qr-code-link-generator': typeof QrCodeLinkGeneratorRoute
-  '/reddit-share-link-generator': typeof RedditShareLinkGeneratorRoute
-  '/referral-link-generator': typeof ReferralLinkGeneratorRoute
-  '/rickroll-link-generator': typeof RickrollLinkGeneratorRoute
   '/short-link-generator': typeof ShortLinkGeneratorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slug-generator': typeof SlugGeneratorRoute
   '/sms-link-generator': typeof SmsLinkGeneratorRoute
-  '/spotify-link-generator': typeof SpotifyLinkGeneratorRoute
-  '/teams-meeting-link-generator': typeof TeamsMeetingLinkGeneratorRoute
-  '/tel-link-generator': typeof TelLinkGeneratorRoute
-  '/telegram-link-generator': typeof TelegramLinkGeneratorRoute
-  '/tiktok-link-generator': typeof TiktokLinkGeneratorRoute
-  '/tinyurl-link-generator': typeof TinyurlLinkGeneratorRoute
-  '/twitter-share-link-generator': typeof TwitterShareLinkGeneratorRoute
-  '/unsubscribe-link-generator': typeof UnsubscribeLinkGeneratorRoute
-  '/upi-link-generator': typeof UpiLinkGeneratorRoute
+  '/social-profile-link-generator': typeof SocialProfileLinkGeneratorRoute
+  '/social-share-link-generator': typeof SocialShareLinkGeneratorRoute
   '/utm-link-generator': typeof UtmLinkGeneratorRoute
-  '/venmo-link-generator': typeof VenmoLinkGeneratorRoute
-  '/video-link-generator': typeof VideoLinkGeneratorRoute
   '/whatsapp-link-generator': typeof WhatsappLinkGeneratorRoute
   '/youtube-link-generator': typeof YoutubeLinkGeneratorRoute
-  '/zoom-meeting-link-generator': typeof ZoomMeetingLinkGeneratorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -582,186 +267,84 @@ export interface FileRouteTypes {
     | '/about'
     | '/add-to-calendar-link-generator'
     | '/affiliate-link-generator'
-    | '/anchor-link-generator'
     | '/app-store-link-generator'
-    | '/audio-link-generator'
-    | '/calendly-link-generator'
-    | '/cashapp-link-generator'
-    | '/deep-link-generator'
     | '/direct-download-link-generator'
-    | '/discord-invite-link-generator'
-    | '/dropbox-direct-link-generator'
     | '/email-signature-link-generator'
-    | '/facebook-share-link-generator'
-    | '/facetime-link-generator'
-    | '/gmail-compose-link-generator'
     | '/google-drive-direct-link-generator'
     | '/google-maps-link-generator'
-    | '/google-meet-link-generator'
     | '/google-review-link-generator'
     | '/html-link-generator'
     | '/iframe-embed-link-generator'
-    | '/image-link-generator'
-    | '/instagram-link-generator'
-    | '/linkedin-link-generator'
     | '/magnet-link-generator'
     | '/mailto-link-generator'
-    | '/mega-link-generator'
-    | '/onedrive-direct-link-generator'
+    | '/meeting-link-generator'
     | '/payment-link-generator'
-    | '/paypal-me-link-generator'
-    | '/pdf-link-generator'
-    | '/pinterest-share-link-generator'
-    | '/play-store-link-generator'
-    | '/premium-link-generator'
-    | '/qa'
     | '/qr-code-link-generator'
-    | '/reddit-share-link-generator'
-    | '/referral-link-generator'
-    | '/rickroll-link-generator'
     | '/short-link-generator'
     | '/sitemap.xml'
     | '/slug-generator'
     | '/sms-link-generator'
-    | '/spotify-link-generator'
-    | '/teams-meeting-link-generator'
-    | '/tel-link-generator'
-    | '/telegram-link-generator'
-    | '/tiktok-link-generator'
-    | '/tinyurl-link-generator'
-    | '/twitter-share-link-generator'
-    | '/unsubscribe-link-generator'
-    | '/upi-link-generator'
+    | '/social-profile-link-generator'
+    | '/social-share-link-generator'
     | '/utm-link-generator'
-    | '/venmo-link-generator'
-    | '/video-link-generator'
     | '/whatsapp-link-generator'
     | '/youtube-link-generator'
-    | '/zoom-meeting-link-generator'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/add-to-calendar-link-generator'
     | '/affiliate-link-generator'
-    | '/anchor-link-generator'
     | '/app-store-link-generator'
-    | '/audio-link-generator'
-    | '/calendly-link-generator'
-    | '/cashapp-link-generator'
-    | '/deep-link-generator'
     | '/direct-download-link-generator'
-    | '/discord-invite-link-generator'
-    | '/dropbox-direct-link-generator'
     | '/email-signature-link-generator'
-    | '/facebook-share-link-generator'
-    | '/facetime-link-generator'
-    | '/gmail-compose-link-generator'
     | '/google-drive-direct-link-generator'
     | '/google-maps-link-generator'
-    | '/google-meet-link-generator'
     | '/google-review-link-generator'
     | '/html-link-generator'
     | '/iframe-embed-link-generator'
-    | '/image-link-generator'
-    | '/instagram-link-generator'
-    | '/linkedin-link-generator'
     | '/magnet-link-generator'
     | '/mailto-link-generator'
-    | '/mega-link-generator'
-    | '/onedrive-direct-link-generator'
+    | '/meeting-link-generator'
     | '/payment-link-generator'
-    | '/paypal-me-link-generator'
-    | '/pdf-link-generator'
-    | '/pinterest-share-link-generator'
-    | '/play-store-link-generator'
-    | '/premium-link-generator'
-    | '/qa'
     | '/qr-code-link-generator'
-    | '/reddit-share-link-generator'
-    | '/referral-link-generator'
-    | '/rickroll-link-generator'
     | '/short-link-generator'
     | '/sitemap.xml'
     | '/slug-generator'
     | '/sms-link-generator'
-    | '/spotify-link-generator'
-    | '/teams-meeting-link-generator'
-    | '/tel-link-generator'
-    | '/telegram-link-generator'
-    | '/tiktok-link-generator'
-    | '/tinyurl-link-generator'
-    | '/twitter-share-link-generator'
-    | '/unsubscribe-link-generator'
-    | '/upi-link-generator'
+    | '/social-profile-link-generator'
+    | '/social-share-link-generator'
     | '/utm-link-generator'
-    | '/venmo-link-generator'
-    | '/video-link-generator'
     | '/whatsapp-link-generator'
     | '/youtube-link-generator'
-    | '/zoom-meeting-link-generator'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/add-to-calendar-link-generator'
     | '/affiliate-link-generator'
-    | '/anchor-link-generator'
     | '/app-store-link-generator'
-    | '/audio-link-generator'
-    | '/calendly-link-generator'
-    | '/cashapp-link-generator'
-    | '/deep-link-generator'
     | '/direct-download-link-generator'
-    | '/discord-invite-link-generator'
-    | '/dropbox-direct-link-generator'
     | '/email-signature-link-generator'
-    | '/facebook-share-link-generator'
-    | '/facetime-link-generator'
-    | '/gmail-compose-link-generator'
     | '/google-drive-direct-link-generator'
     | '/google-maps-link-generator'
-    | '/google-meet-link-generator'
     | '/google-review-link-generator'
     | '/html-link-generator'
     | '/iframe-embed-link-generator'
-    | '/image-link-generator'
-    | '/instagram-link-generator'
-    | '/linkedin-link-generator'
     | '/magnet-link-generator'
     | '/mailto-link-generator'
-    | '/mega-link-generator'
-    | '/onedrive-direct-link-generator'
+    | '/meeting-link-generator'
     | '/payment-link-generator'
-    | '/paypal-me-link-generator'
-    | '/pdf-link-generator'
-    | '/pinterest-share-link-generator'
-    | '/play-store-link-generator'
-    | '/premium-link-generator'
-    | '/qa'
     | '/qr-code-link-generator'
-    | '/reddit-share-link-generator'
-    | '/referral-link-generator'
-    | '/rickroll-link-generator'
     | '/short-link-generator'
     | '/sitemap.xml'
     | '/slug-generator'
     | '/sms-link-generator'
-    | '/spotify-link-generator'
-    | '/teams-meeting-link-generator'
-    | '/tel-link-generator'
-    | '/telegram-link-generator'
-    | '/tiktok-link-generator'
-    | '/tinyurl-link-generator'
-    | '/twitter-share-link-generator'
-    | '/unsubscribe-link-generator'
-    | '/upi-link-generator'
+    | '/social-profile-link-generator'
+    | '/social-share-link-generator'
     | '/utm-link-generator'
-    | '/venmo-link-generator'
-    | '/video-link-generator'
     | '/whatsapp-link-generator'
     | '/youtube-link-generator'
-    | '/zoom-meeting-link-generator'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -769,73 +352,32 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AddToCalendarLinkGeneratorRoute: typeof AddToCalendarLinkGeneratorRoute
   AffiliateLinkGeneratorRoute: typeof AffiliateLinkGeneratorRoute
-  AnchorLinkGeneratorRoute: typeof AnchorLinkGeneratorRoute
   AppStoreLinkGeneratorRoute: typeof AppStoreLinkGeneratorRoute
-  AudioLinkGeneratorRoute: typeof AudioLinkGeneratorRoute
-  CalendlyLinkGeneratorRoute: typeof CalendlyLinkGeneratorRoute
-  CashappLinkGeneratorRoute: typeof CashappLinkGeneratorRoute
-  DeepLinkGeneratorRoute: typeof DeepLinkGeneratorRoute
   DirectDownloadLinkGeneratorRoute: typeof DirectDownloadLinkGeneratorRoute
-  DiscordInviteLinkGeneratorRoute: typeof DiscordInviteLinkGeneratorRoute
-  DropboxDirectLinkGeneratorRoute: typeof DropboxDirectLinkGeneratorRoute
   EmailSignatureLinkGeneratorRoute: typeof EmailSignatureLinkGeneratorRoute
-  FacebookShareLinkGeneratorRoute: typeof FacebookShareLinkGeneratorRoute
-  FacetimeLinkGeneratorRoute: typeof FacetimeLinkGeneratorRoute
-  GmailComposeLinkGeneratorRoute: typeof GmailComposeLinkGeneratorRoute
   GoogleDriveDirectLinkGeneratorRoute: typeof GoogleDriveDirectLinkGeneratorRoute
   GoogleMapsLinkGeneratorRoute: typeof GoogleMapsLinkGeneratorRoute
-  GoogleMeetLinkGeneratorRoute: typeof GoogleMeetLinkGeneratorRoute
   GoogleReviewLinkGeneratorRoute: typeof GoogleReviewLinkGeneratorRoute
   HtmlLinkGeneratorRoute: typeof HtmlLinkGeneratorRoute
   IframeEmbedLinkGeneratorRoute: typeof IframeEmbedLinkGeneratorRoute
-  ImageLinkGeneratorRoute: typeof ImageLinkGeneratorRoute
-  InstagramLinkGeneratorRoute: typeof InstagramLinkGeneratorRoute
-  LinkedinLinkGeneratorRoute: typeof LinkedinLinkGeneratorRoute
   MagnetLinkGeneratorRoute: typeof MagnetLinkGeneratorRoute
   MailtoLinkGeneratorRoute: typeof MailtoLinkGeneratorRoute
-  MegaLinkGeneratorRoute: typeof MegaLinkGeneratorRoute
-  OnedriveDirectLinkGeneratorRoute: typeof OnedriveDirectLinkGeneratorRoute
+  MeetingLinkGeneratorRoute: typeof MeetingLinkGeneratorRoute
   PaymentLinkGeneratorRoute: typeof PaymentLinkGeneratorRoute
-  PaypalMeLinkGeneratorRoute: typeof PaypalMeLinkGeneratorRoute
-  PdfLinkGeneratorRoute: typeof PdfLinkGeneratorRoute
-  PinterestShareLinkGeneratorRoute: typeof PinterestShareLinkGeneratorRoute
-  PlayStoreLinkGeneratorRoute: typeof PlayStoreLinkGeneratorRoute
-  PremiumLinkGeneratorRoute: typeof PremiumLinkGeneratorRoute
-  QaRoute: typeof QaRoute
   QrCodeLinkGeneratorRoute: typeof QrCodeLinkGeneratorRoute
-  RedditShareLinkGeneratorRoute: typeof RedditShareLinkGeneratorRoute
-  ReferralLinkGeneratorRoute: typeof ReferralLinkGeneratorRoute
-  RickrollLinkGeneratorRoute: typeof RickrollLinkGeneratorRoute
   ShortLinkGeneratorRoute: typeof ShortLinkGeneratorRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SlugGeneratorRoute: typeof SlugGeneratorRoute
   SmsLinkGeneratorRoute: typeof SmsLinkGeneratorRoute
-  SpotifyLinkGeneratorRoute: typeof SpotifyLinkGeneratorRoute
-  TeamsMeetingLinkGeneratorRoute: typeof TeamsMeetingLinkGeneratorRoute
-  TelLinkGeneratorRoute: typeof TelLinkGeneratorRoute
-  TelegramLinkGeneratorRoute: typeof TelegramLinkGeneratorRoute
-  TiktokLinkGeneratorRoute: typeof TiktokLinkGeneratorRoute
-  TinyurlLinkGeneratorRoute: typeof TinyurlLinkGeneratorRoute
-  TwitterShareLinkGeneratorRoute: typeof TwitterShareLinkGeneratorRoute
-  UnsubscribeLinkGeneratorRoute: typeof UnsubscribeLinkGeneratorRoute
-  UpiLinkGeneratorRoute: typeof UpiLinkGeneratorRoute
+  SocialProfileLinkGeneratorRoute: typeof SocialProfileLinkGeneratorRoute
+  SocialShareLinkGeneratorRoute: typeof SocialShareLinkGeneratorRoute
   UtmLinkGeneratorRoute: typeof UtmLinkGeneratorRoute
-  VenmoLinkGeneratorRoute: typeof VenmoLinkGeneratorRoute
-  VideoLinkGeneratorRoute: typeof VideoLinkGeneratorRoute
   WhatsappLinkGeneratorRoute: typeof WhatsappLinkGeneratorRoute
   YoutubeLinkGeneratorRoute: typeof YoutubeLinkGeneratorRoute
-  ZoomMeetingLinkGeneratorRoute: typeof ZoomMeetingLinkGeneratorRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/zoom-meeting-link-generator': {
-      id: '/zoom-meeting-link-generator'
-      path: '/zoom-meeting-link-generator'
-      fullPath: '/zoom-meeting-link-generator'
-      preLoaderRoute: typeof ZoomMeetingLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/youtube-link-generator': {
       id: '/youtube-link-generator'
       path: '/youtube-link-generator'
@@ -850,20 +392,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhatsappLinkGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/video-link-generator': {
-      id: '/video-link-generator'
-      path: '/video-link-generator'
-      fullPath: '/video-link-generator'
-      preLoaderRoute: typeof VideoLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/venmo-link-generator': {
-      id: '/venmo-link-generator'
-      path: '/venmo-link-generator'
-      fullPath: '/venmo-link-generator'
-      preLoaderRoute: typeof VenmoLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/utm-link-generator': {
       id: '/utm-link-generator'
       path: '/utm-link-generator'
@@ -871,67 +399,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UtmLinkGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/upi-link-generator': {
-      id: '/upi-link-generator'
-      path: '/upi-link-generator'
-      fullPath: '/upi-link-generator'
-      preLoaderRoute: typeof UpiLinkGeneratorRouteImport
+    '/social-share-link-generator': {
+      id: '/social-share-link-generator'
+      path: '/social-share-link-generator'
+      fullPath: '/social-share-link-generator'
+      preLoaderRoute: typeof SocialShareLinkGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/unsubscribe-link-generator': {
-      id: '/unsubscribe-link-generator'
-      path: '/unsubscribe-link-generator'
-      fullPath: '/unsubscribe-link-generator'
-      preLoaderRoute: typeof UnsubscribeLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/twitter-share-link-generator': {
-      id: '/twitter-share-link-generator'
-      path: '/twitter-share-link-generator'
-      fullPath: '/twitter-share-link-generator'
-      preLoaderRoute: typeof TwitterShareLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tinyurl-link-generator': {
-      id: '/tinyurl-link-generator'
-      path: '/tinyurl-link-generator'
-      fullPath: '/tinyurl-link-generator'
-      preLoaderRoute: typeof TinyurlLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tiktok-link-generator': {
-      id: '/tiktok-link-generator'
-      path: '/tiktok-link-generator'
-      fullPath: '/tiktok-link-generator'
-      preLoaderRoute: typeof TiktokLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/telegram-link-generator': {
-      id: '/telegram-link-generator'
-      path: '/telegram-link-generator'
-      fullPath: '/telegram-link-generator'
-      preLoaderRoute: typeof TelegramLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tel-link-generator': {
-      id: '/tel-link-generator'
-      path: '/tel-link-generator'
-      fullPath: '/tel-link-generator'
-      preLoaderRoute: typeof TelLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/teams-meeting-link-generator': {
-      id: '/teams-meeting-link-generator'
-      path: '/teams-meeting-link-generator'
-      fullPath: '/teams-meeting-link-generator'
-      preLoaderRoute: typeof TeamsMeetingLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/spotify-link-generator': {
-      id: '/spotify-link-generator'
-      path: '/spotify-link-generator'
-      fullPath: '/spotify-link-generator'
-      preLoaderRoute: typeof SpotifyLinkGeneratorRouteImport
+    '/social-profile-link-generator': {
+      id: '/social-profile-link-generator'
+      path: '/social-profile-link-generator'
+      fullPath: '/social-profile-link-generator'
+      preLoaderRoute: typeof SocialProfileLinkGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sms-link-generator': {
@@ -962,74 +441,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShortLinkGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/rickroll-link-generator': {
-      id: '/rickroll-link-generator'
-      path: '/rickroll-link-generator'
-      fullPath: '/rickroll-link-generator'
-      preLoaderRoute: typeof RickrollLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/referral-link-generator': {
-      id: '/referral-link-generator'
-      path: '/referral-link-generator'
-      fullPath: '/referral-link-generator'
-      preLoaderRoute: typeof ReferralLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reddit-share-link-generator': {
-      id: '/reddit-share-link-generator'
-      path: '/reddit-share-link-generator'
-      fullPath: '/reddit-share-link-generator'
-      preLoaderRoute: typeof RedditShareLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/qr-code-link-generator': {
       id: '/qr-code-link-generator'
       path: '/qr-code-link-generator'
       fullPath: '/qr-code-link-generator'
       preLoaderRoute: typeof QrCodeLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/qa': {
-      id: '/qa'
-      path: '/qa'
-      fullPath: '/qa'
-      preLoaderRoute: typeof QaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/premium-link-generator': {
-      id: '/premium-link-generator'
-      path: '/premium-link-generator'
-      fullPath: '/premium-link-generator'
-      preLoaderRoute: typeof PremiumLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/play-store-link-generator': {
-      id: '/play-store-link-generator'
-      path: '/play-store-link-generator'
-      fullPath: '/play-store-link-generator'
-      preLoaderRoute: typeof PlayStoreLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pinterest-share-link-generator': {
-      id: '/pinterest-share-link-generator'
-      path: '/pinterest-share-link-generator'
-      fullPath: '/pinterest-share-link-generator'
-      preLoaderRoute: typeof PinterestShareLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pdf-link-generator': {
-      id: '/pdf-link-generator'
-      path: '/pdf-link-generator'
-      fullPath: '/pdf-link-generator'
-      preLoaderRoute: typeof PdfLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/paypal-me-link-generator': {
-      id: '/paypal-me-link-generator'
-      path: '/paypal-me-link-generator'
-      fullPath: '/paypal-me-link-generator'
-      preLoaderRoute: typeof PaypalMeLinkGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/payment-link-generator': {
@@ -1039,18 +455,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PaymentLinkGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/onedrive-direct-link-generator': {
-      id: '/onedrive-direct-link-generator'
-      path: '/onedrive-direct-link-generator'
-      fullPath: '/onedrive-direct-link-generator'
-      preLoaderRoute: typeof OnedriveDirectLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mega-link-generator': {
-      id: '/mega-link-generator'
-      path: '/mega-link-generator'
-      fullPath: '/mega-link-generator'
-      preLoaderRoute: typeof MegaLinkGeneratorRouteImport
+    '/meeting-link-generator': {
+      id: '/meeting-link-generator'
+      path: '/meeting-link-generator'
+      fullPath: '/meeting-link-generator'
+      preLoaderRoute: typeof MeetingLinkGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mailto-link-generator': {
@@ -1065,27 +474,6 @@ declare module '@tanstack/react-router' {
       path: '/magnet-link-generator'
       fullPath: '/magnet-link-generator'
       preLoaderRoute: typeof MagnetLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/linkedin-link-generator': {
-      id: '/linkedin-link-generator'
-      path: '/linkedin-link-generator'
-      fullPath: '/linkedin-link-generator'
-      preLoaderRoute: typeof LinkedinLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/instagram-link-generator': {
-      id: '/instagram-link-generator'
-      path: '/instagram-link-generator'
-      fullPath: '/instagram-link-generator'
-      preLoaderRoute: typeof InstagramLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/image-link-generator': {
-      id: '/image-link-generator'
-      path: '/image-link-generator'
-      fullPath: '/image-link-generator'
-      preLoaderRoute: typeof ImageLinkGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/iframe-embed-link-generator': {
@@ -1109,13 +497,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GoogleReviewLinkGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/google-meet-link-generator': {
-      id: '/google-meet-link-generator'
-      path: '/google-meet-link-generator'
-      fullPath: '/google-meet-link-generator'
-      preLoaderRoute: typeof GoogleMeetLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/google-maps-link-generator': {
       id: '/google-maps-link-generator'
       path: '/google-maps-link-generator'
@@ -1130,46 +511,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GoogleDriveDirectLinkGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/gmail-compose-link-generator': {
-      id: '/gmail-compose-link-generator'
-      path: '/gmail-compose-link-generator'
-      fullPath: '/gmail-compose-link-generator'
-      preLoaderRoute: typeof GmailComposeLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/facetime-link-generator': {
-      id: '/facetime-link-generator'
-      path: '/facetime-link-generator'
-      fullPath: '/facetime-link-generator'
-      preLoaderRoute: typeof FacetimeLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/facebook-share-link-generator': {
-      id: '/facebook-share-link-generator'
-      path: '/facebook-share-link-generator'
-      fullPath: '/facebook-share-link-generator'
-      preLoaderRoute: typeof FacebookShareLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/email-signature-link-generator': {
       id: '/email-signature-link-generator'
       path: '/email-signature-link-generator'
       fullPath: '/email-signature-link-generator'
       preLoaderRoute: typeof EmailSignatureLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dropbox-direct-link-generator': {
-      id: '/dropbox-direct-link-generator'
-      path: '/dropbox-direct-link-generator'
-      fullPath: '/dropbox-direct-link-generator'
-      preLoaderRoute: typeof DropboxDirectLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/discord-invite-link-generator': {
-      id: '/discord-invite-link-generator'
-      path: '/discord-invite-link-generator'
-      fullPath: '/discord-invite-link-generator'
-      preLoaderRoute: typeof DiscordInviteLinkGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/direct-download-link-generator': {
@@ -1179,46 +525,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DirectDownloadLinkGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/deep-link-generator': {
-      id: '/deep-link-generator'
-      path: '/deep-link-generator'
-      fullPath: '/deep-link-generator'
-      preLoaderRoute: typeof DeepLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cashapp-link-generator': {
-      id: '/cashapp-link-generator'
-      path: '/cashapp-link-generator'
-      fullPath: '/cashapp-link-generator'
-      preLoaderRoute: typeof CashappLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/calendly-link-generator': {
-      id: '/calendly-link-generator'
-      path: '/calendly-link-generator'
-      fullPath: '/calendly-link-generator'
-      preLoaderRoute: typeof CalendlyLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/audio-link-generator': {
-      id: '/audio-link-generator'
-      path: '/audio-link-generator'
-      fullPath: '/audio-link-generator'
-      preLoaderRoute: typeof AudioLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/app-store-link-generator': {
       id: '/app-store-link-generator'
       path: '/app-store-link-generator'
       fullPath: '/app-store-link-generator'
       preLoaderRoute: typeof AppStoreLinkGeneratorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/anchor-link-generator': {
-      id: '/anchor-link-generator'
-      path: '/anchor-link-generator'
-      fullPath: '/anchor-link-generator'
-      preLoaderRoute: typeof AnchorLinkGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/affiliate-link-generator': {
@@ -1257,62 +568,28 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AddToCalendarLinkGeneratorRoute: AddToCalendarLinkGeneratorRoute,
   AffiliateLinkGeneratorRoute: AffiliateLinkGeneratorRoute,
-  AnchorLinkGeneratorRoute: AnchorLinkGeneratorRoute,
   AppStoreLinkGeneratorRoute: AppStoreLinkGeneratorRoute,
-  AudioLinkGeneratorRoute: AudioLinkGeneratorRoute,
-  CalendlyLinkGeneratorRoute: CalendlyLinkGeneratorRoute,
-  CashappLinkGeneratorRoute: CashappLinkGeneratorRoute,
-  DeepLinkGeneratorRoute: DeepLinkGeneratorRoute,
   DirectDownloadLinkGeneratorRoute: DirectDownloadLinkGeneratorRoute,
-  DiscordInviteLinkGeneratorRoute: DiscordInviteLinkGeneratorRoute,
-  DropboxDirectLinkGeneratorRoute: DropboxDirectLinkGeneratorRoute,
   EmailSignatureLinkGeneratorRoute: EmailSignatureLinkGeneratorRoute,
-  FacebookShareLinkGeneratorRoute: FacebookShareLinkGeneratorRoute,
-  FacetimeLinkGeneratorRoute: FacetimeLinkGeneratorRoute,
-  GmailComposeLinkGeneratorRoute: GmailComposeLinkGeneratorRoute,
   GoogleDriveDirectLinkGeneratorRoute: GoogleDriveDirectLinkGeneratorRoute,
   GoogleMapsLinkGeneratorRoute: GoogleMapsLinkGeneratorRoute,
-  GoogleMeetLinkGeneratorRoute: GoogleMeetLinkGeneratorRoute,
   GoogleReviewLinkGeneratorRoute: GoogleReviewLinkGeneratorRoute,
   HtmlLinkGeneratorRoute: HtmlLinkGeneratorRoute,
   IframeEmbedLinkGeneratorRoute: IframeEmbedLinkGeneratorRoute,
-  ImageLinkGeneratorRoute: ImageLinkGeneratorRoute,
-  InstagramLinkGeneratorRoute: InstagramLinkGeneratorRoute,
-  LinkedinLinkGeneratorRoute: LinkedinLinkGeneratorRoute,
   MagnetLinkGeneratorRoute: MagnetLinkGeneratorRoute,
   MailtoLinkGeneratorRoute: MailtoLinkGeneratorRoute,
-  MegaLinkGeneratorRoute: MegaLinkGeneratorRoute,
-  OnedriveDirectLinkGeneratorRoute: OnedriveDirectLinkGeneratorRoute,
+  MeetingLinkGeneratorRoute: MeetingLinkGeneratorRoute,
   PaymentLinkGeneratorRoute: PaymentLinkGeneratorRoute,
-  PaypalMeLinkGeneratorRoute: PaypalMeLinkGeneratorRoute,
-  PdfLinkGeneratorRoute: PdfLinkGeneratorRoute,
-  PinterestShareLinkGeneratorRoute: PinterestShareLinkGeneratorRoute,
-  PlayStoreLinkGeneratorRoute: PlayStoreLinkGeneratorRoute,
-  PremiumLinkGeneratorRoute: PremiumLinkGeneratorRoute,
-  QaRoute: QaRoute,
   QrCodeLinkGeneratorRoute: QrCodeLinkGeneratorRoute,
-  RedditShareLinkGeneratorRoute: RedditShareLinkGeneratorRoute,
-  ReferralLinkGeneratorRoute: ReferralLinkGeneratorRoute,
-  RickrollLinkGeneratorRoute: RickrollLinkGeneratorRoute,
   ShortLinkGeneratorRoute: ShortLinkGeneratorRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SlugGeneratorRoute: SlugGeneratorRoute,
   SmsLinkGeneratorRoute: SmsLinkGeneratorRoute,
-  SpotifyLinkGeneratorRoute: SpotifyLinkGeneratorRoute,
-  TeamsMeetingLinkGeneratorRoute: TeamsMeetingLinkGeneratorRoute,
-  TelLinkGeneratorRoute: TelLinkGeneratorRoute,
-  TelegramLinkGeneratorRoute: TelegramLinkGeneratorRoute,
-  TiktokLinkGeneratorRoute: TiktokLinkGeneratorRoute,
-  TinyurlLinkGeneratorRoute: TinyurlLinkGeneratorRoute,
-  TwitterShareLinkGeneratorRoute: TwitterShareLinkGeneratorRoute,
-  UnsubscribeLinkGeneratorRoute: UnsubscribeLinkGeneratorRoute,
-  UpiLinkGeneratorRoute: UpiLinkGeneratorRoute,
+  SocialProfileLinkGeneratorRoute: SocialProfileLinkGeneratorRoute,
+  SocialShareLinkGeneratorRoute: SocialShareLinkGeneratorRoute,
   UtmLinkGeneratorRoute: UtmLinkGeneratorRoute,
-  VenmoLinkGeneratorRoute: VenmoLinkGeneratorRoute,
-  VideoLinkGeneratorRoute: VideoLinkGeneratorRoute,
   WhatsappLinkGeneratorRoute: WhatsappLinkGeneratorRoute,
   YoutubeLinkGeneratorRoute: YoutubeLinkGeneratorRoute,
-  ZoomMeetingLinkGeneratorRoute: ZoomMeetingLinkGeneratorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
