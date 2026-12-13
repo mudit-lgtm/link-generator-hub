@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { ToolLayout, TOOLS } from "@/components/ToolLayout";
+import { ToolLayout } from "@/components/ToolLayout";
+import { TOOLS } from "@/lib/tools";
 import { ToolHero, Breadcrumbs, buildHead, FaqSection } from "@/components/tool-ui";
 
 const TITLE = "About Businestools Links — Who Builds These URL Tools";
@@ -18,21 +19,13 @@ const FAQS = [
   },
   {
     q: "Do you store the data I type into a tool?",
-    a: "No. Every URL is assembled in your browser with JavaScript. Nothing is posted to a server, so we never see phone numbers, email addresses, file links or messages. The only thing stored is the guestbook text you deliberately submit, and that stays in your own browser.",
-  },
-  {
-    q: "Why did the premium file-host page disappear?",
-    a: "It targeted paid file-host debrid queries, which is off-topic for a business URL toolkit and risky for site quality. It was retired and now points to the general direct download link tool.",
-  },
-  {
-    q: "Can I suggest or request a tool?",
-    a: "Yes. Use the guestbook on any tool page to leave a request; it is the fastest way to get a new generator into the queue.",
+    a: "No. Every URL is assembled in your browser with JavaScript. Nothing is posted to a server, so we never see phone numbers, email addresses, file links or messages. The one exception is the short link tool, which sends the URL you enter to the free is.gd service.",
   },
 ];
 
 export const Route = createFileRoute("/about")({
-  head: () =>
-    buildHead({
+  head: () => {
+    const h = buildHead({
       title: TITLE,
       description: DESC,
       path: "/about",
@@ -66,7 +59,9 @@ export const Route = createFileRoute("/about")({
           },
         },
       ],
-    }),
+    });
+    return { ...h, scripts: h.scripts.filter((x) => !x.children.includes('"@type":"WebApplication"')) };
+  },
   component: Page,
 });
 
@@ -102,13 +97,13 @@ function Page() {
         <ul className="list-disc pl-5 space-y-1.5">
           <li>Each tool page documents the exact URL format it produces, so you can verify the output by hand.</li>
           <li>We do not publish invented statistics, ratings or testimonials.</li>
-          <li>Pages that stopped serving a real purpose get retired and redirected rather than left up for traffic.</li>
+          <li>Pages that overlap or stopped serving a real purpose are merged and redirected rather than left up for traffic.</li>
           <li>Tools that would only help spam, phishing or paid-content leeching are not built.</li>
         </ul>
 
         <h2 className="text-xl md:text-2xl font-bold text-foreground pt-4">Scope</h2>
         <p>
-          There are currently {TOOLS.length} tools covering messaging, social sharing, meetings, payments, files and on-page HTML.
+          There are currently {TOOLS.length} tools covering messaging, social links, marketing and tracking, meetings, payments, files and HTML.
           Start at the <Link to="/" className="text-primary font-semibold hover:underline">tool hub</Link>, or jump straight to the
           most-used ones: <Link to="/whatsapp-link-generator" className="text-primary font-semibold hover:underline">WhatsApp chat links</Link>,{" "}
           <Link to="/qr-code-link-generator" className="text-primary font-semibold hover:underline">QR codes</Link> and{" "}

@@ -1,72 +1,71 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ToolForm } from "@/components/tool-ui";
+import { ToolPage, toolHead, type ToolPageConfig } from "@/components/tool-page";
 
-import { ToolLayout } from "@/components/ToolLayout";
-import {
-  ToolHero, ToolCard, Field, inputCls, OutputBlock, HowToUse, FaqSection,
-  ContextualLinks, WorkedExample, Pitfalls, BackToHomeLink, Breadcrumbs, buildHead, AeoBlock, GeoBlock, ToolForm,
-} from "@/components/tool-ui";
-import { SEO } from "@/lib/seo-keywords";
-
-const KW = SEO["/app-store-link-generator"]?.keywords ?? [];
-
-const FAQS = [{"q": "How do I find the App ID?", "a": "Open App Store Connect or the App Store URL — the `id` is the trailing number."}, {"q": "Why include a country?", "a": "Apple shows the right metadata, pricing and availability for that region."}, {"q": "What about Smart App Banners?", "a": "Use `<meta name=\"apple-itunes-app\" content=\"app-id=...\">` on your site."}, {"q": "Is the slug required?", "a": "No — the numeric ID is enough; Apple redirects."}, {"q": "Can I add an affiliate token?", "a": "Yes — append `?at=<token>&ct=<campaign>` if you're an Apple affiliate."}];
-const STEPS = ["Paste the App ID.", "Set the country code (defaults to US).", "Optionally add the app's slug.", "Copy the apps.apple.com link."];
-const TITLE = "App Store Link Generator — Free Online Tool";
-const DESC = "Build canonical apps.apple.com URLs from an app ID, with optional country and affiliate-token parameters.";
+const c: ToolPageConfig = {
+  path: "/app-store-link-generator",
+  name: "App Store & Google Play Link Generator",
+  title: "App Store & Google Play Link Generator — Free Tool",
+  description: "Build apps.apple.com and play.google.com links from an app ID or package name, with country, language and UTM referrer. Free tool, no signup.",
+  h1: "App Store & Google Play Link Generator",
+  intro: "Create the canonical download link for an iOS or Android app. Add a country code for the Apple App Store or a UTM referrer for Google Play to see which campaign drives installs.",
+  steps: ["Choose Apple App Store or Google Play.", "Enter the numeric app ID (Apple) or the package name (Google).", "Optionally add the country, language or campaign, then copy the link."],
+  aeo: {
+    question: "How do I find the link to my app in the App Store or Google Play?",
+    answer: "Apple links use apps.apple.com/COUNTRY/app/NAME/idNUMBER, and the number is your app ID. Google Play links use play.google.com/store/apps/details?id=PACKAGE_NAME, such as com.example.app.",
+  },
+  example: {
+    intro: "From the same app on each store:",
+    rows: [
+      { input: "Apple — id 389801252, country us, slug instagram", output: "https://apps.apple.com/us/app/instagram/id389801252" },
+      { input: "Google Play — com.instagram.android, utm_source=newsletter", output: "https://play.google.com/store/apps/details?id=com.instagram.android&referrer=utm_source%3Dnewsletter" },
+    ],
+  },
+  pitfalls: [
+    { problem: "Hardcoding one country in an Apple link", fix: "If the app is not available in that storefront, users see an error. Omit the country to let Apple choose, or use the most common one." },
+    { problem: "Putting UTM parameters directly on a Play Store link", fix: "Google Play reads campaign data from the referrer parameter, with the UTM string encoded inside it." },
+    { problem: "Using a link where the app is not yet live", fix: "Test the final link on an iPhone and an Android phone." },
+  ],
+  faqs: [
+    { q: "Where do I find my Apple app ID?", a: "In App Store Connect under App Information as Apple ID, or in the number after id in any existing App Store link." },
+    { q: "Where do I find my Android package name?", a: "In the Play Console, or in the id= value of any existing Play Store link." },
+    { q: "Is there a deep link feature?", a: "These are store links. Deep links into specific screens of an app need app-specific URL schemes or universal links set up by the app developer." },
+  ],
+};
 
 export const Route = createFileRoute("/app-store-link-generator")({
-  head: () => buildHead({
-    title: TITLE, description: DESC, path: "/app-store-link-generator",
-    name: "App Store Link Generator", faqs: FAQS,
-    breadcrumbs: [{ name: "Link Generator", item: "/" }, { name: "App Store Link Generator", item: "/app-store-link-generator" }],
-    extraSchemas: [{
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      name: "How to use the App Store Link Generator",
-      step: STEPS.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: `Step ${i + 1}`, text: s })),
-    }],
-  }),
+  head: () => toolHead(c),
   component: Page,
 });
 
 function Page() {
   return (
-    <ToolLayout>
-      <Breadcrumbs trail={[{ label: "Link Generator", to: "/" }, { label: "App Store Link Generator" }]} />
-      <ToolHero h1={"Apple App Store Link Generator"} intro={"Build canonical apps.apple.com URLs from an app ID, with optional country and affiliate-token parameters."} keywords={KW} />
-
+    <ToolPage c={c}>
       <ToolForm
-        fields={[{"name": "id", "label": "App ID", "type": "text", "placeholder": "id1234567890 or 1234567890"}, {"name": "country", "label": "Country code", "type": "text", "placeholder": "us", "default": "us"}, {"name": "name", "label": "Slug (optional)", "type": "text", "placeholder": "my-app"}]}
-        build={(v) => { if(!v.id) return ''; const id=String(v.id).replace(/^id/,''); const c=(v.country||'us').toLowerCase(); const n=v.name?String(v.name).toLowerCase().replace(/[^a-z0-9]+/g,'-'):'app'; return `https://apps.apple.com/${c}/app/${n}/id${id}`; }}
-        
+        fields={[
+          { name: "store", label: "Store", type: "select", default: "apple", options: [{ value: "apple", label: "Apple App Store" }, { value: "google", label: "Google Play" }] },
+          { name: "id", label: "Apple app ID or Android package name", type: "text", placeholder: "389801252 or com.example.app" },
+          { name: "country", label: "Country code (Apple only)", type: "text", placeholder: "us", default: "us" },
+          { name: "slug", label: "App name slug (Apple only, optional)", type: "text", placeholder: "my-app" },
+          { name: "hl", label: "Language (Google Play only, optional)", type: "text", placeholder: "en" },
+          { name: "utm", label: "Campaign / referrer (Google Play only, optional)", type: "text", placeholder: "utm_source=newsletter&utm_medium=email" },
+        ]}
+        build={(v) => {
+          const id = String(v.id || "").trim();
+          if (!id) return "";
+          if (v.store === "google") {
+            const q = new URLSearchParams({ id });
+            if (v.hl) q.set("hl", String(v.hl).trim());
+            if (v.utm) q.set("referrer", String(v.utm).trim());
+            return `https://play.google.com/store/apps/details?${q.toString()}`;
+          }
+          const num = id.replace(/\D/g, "");
+          if (!num) return "";
+          const cc = String(v.country || "").trim().toLowerCase();
+          const slug = String(v.slug || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+          return `https://apps.apple.com/${cc ? `${cc}/` : ""}${slug ? `app/${slug}/` : "app/"}id${num}`;
+        }}
       />
-
-      <HowToUse heading={"How to use the app store link generator"} steps={STEPS} />
-
-      <AeoBlock
-        question={"What's the canonical Apple App Store URL format?"}
-        answer={"`https://apps.apple.com/<country>/app/<slug>/id<numeric-id>`. Apple resolves any slug to the canonical app as long as the numeric ID is correct."}
-        keywords={KW}
-      />
-
-      <GeoBlock
-        heading={"USA use cases"}
-        keywords={KW}
-        items={[{"who": "App studio in San Francisco, CA", "how": "Generates locale-specific links for global launches."}, {"who": "Marketing team in NYC", "how": "Builds affiliate App Store URLs."}, {"who": "YouTuber in LA, CA", "how": "Adds App Store links to video descriptions."}, {"who": "Startup in Austin, TX", "how": "Shares iOS links in press kits."}]}
-      />
-
-      <WorkedExample intro={"One campaign, two stores, so installs can be attributed per platform."} rows={[{"input": "App ID 310633997, US store", "output": "https://apps.apple.com/us/app/id310633997"}, {"input": "Android package com.example.app", "output": "https://play.google.com/store/apps/details?id=com.example.app"}, {"input": "Play link + campaign tag", "output": "&referrer=utm_source%3Dnewsletter%26utm_campaign%3Dspring"}]} note={"Leaving the country code out of an App Store link sends everyone to the US store, which can show \"not available in your region\"."} />
-
-      <Pitfalls items={[{"problem": "Using a country-locked link in global ads", "fix": "Use /app/idXXXX without a locale, or detect the region and pick the matching store."}, {"problem": "Expecting UTMs to work on iOS", "fix": "Apple ignores query strings; use Apple's campaign token (ct=) in App Analytics links instead."}, {"problem": "Linking the developer page, not the app", "fix": "Visitors have to search again, and a large share drop off at that step."}, {"problem": "One button for both platforms", "fix": "Show both, or route by user agent. A Play link on an iPhone is a dead end."}]} />
-
-      <FaqSection items={FAQS} keywords={KW} heading={"FAQ"} />
-
-      <ContextualLinks
-        heading="Related link generators"
-        links={[{"to": "/app-store-link-generator", "anchor": "Play Store Link Generator", "blurb": "apps.apple.com canonical URLs."}, {"to": "/app-store-link-generator", "anchor": "Deep Link Generator", "blurb": "apps.apple.com canonical URLs."}, {"to": "/short-link-generator", "anchor": "Short Link Generator", "blurb": "Free short link & tiny URL generator with custom alias."}, {"to": "/qr-code-link-generator", "anchor": "QR Code Link Generator", "blurb": "Convert any link to a downloadable QR code PNG."}]}
-      />
-
-      <BackToHomeLink />
-    </ToolLayout>
+    </ToolPage>
   );
 }

@@ -1,72 +1,69 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ToolForm } from "@/components/tool-ui";
+import { ToolPage, toolHead, type ToolPageConfig } from "@/components/tool-page";
 
-import { ToolLayout } from "@/components/ToolLayout";
-import {
-  ToolHero, ToolCard, Field, inputCls, OutputBlock, HowToUse, FaqSection,
-  ContextualLinks, WorkedExample, Pitfalls, BackToHomeLink, Breadcrumbs, buildHead, AeoBlock, GeoBlock, ToolForm,
-} from "@/components/tool-ui";
-import { SEO } from "@/lib/seo-keywords";
-
-const KW = SEO["/sms-link-generator"]?.keywords ?? [];
-
-const FAQS = [{"q": "Will it work on desktop?", "a": "Most modern desktops (iMessage on macOS, Phone Link on Windows) handle sms:."}, {"q": "Why `?&body=`?", "a": "iOS requires the `?&` quirk to keep the body param after the phone number."}, {"q": "Can I omit the phone?", "a": "Yes — `sms:?&body=text` opens a blank composer with prefilled text."}, {"q": "Does Android need a different format?", "a": "No — Android accepts the same syntax."}, {"q": "Carrier blocks the SMS?", "a": "sms: just opens the composer; sending depends on the user's plan."}];
-const STEPS = ["Type the phone in E.164 form.", "Add the message body.", "Copy the sms: link.", "Place it on Contact buttons or QR codes."];
-const TITLE = "SMS Link Generator — Free Online Tool";
-const DESC = "Build an `sms:` link with a phone number and pre-filled message that opens the user's default SMS app.";
+const c: ToolPageConfig = {
+  path: "/sms-link-generator",
+  name: "SMS & Phone Call Link Generator",
+  title: "SMS & Phone Call Link Generator — sms:, tel:, FaceTime",
+  description: "Generate click-to-text sms: links with a prefilled message, click-to-call tel: links with extensions, and FaceTime links. Includes copy-ready HTML. Free tool.",
+  h1: "SMS & Phone Call Link Generator",
+  intro: "Make a link that opens the messaging app with a prefilled text, starts a phone call, or starts a FaceTime call. Output as a bare URI or as a ready-to-paste HTML link.",
+  steps: ["Pick text, call or FaceTime.", "Enter the number in international format, for example +15555550123.", "Add the message or extension if needed, then copy the link or the HTML."],
+  aeo: {
+    question: "How do I make a clickable phone number or text link?",
+    answer: "Use tel:+15555550123 for a call and sms:+15555550123?body=Hello for a text with a prefilled message. Put the number in international format with no spaces, and percent-encode the message.",
+  },
+  example: {
+    intro: "From the same number, +1 (555) 555-0123:",
+    rows: [
+      { input: "Text with message \"Hi, I'd like a quote\"", output: "sms:+15555550123?body=Hi%2C%20I'd%20like%20a%20quote" },
+      { input: "Call with extension 204", output: "tel:+15555550123,204" },
+      { input: "FaceTime video", output: "facetime:+15555550123" },
+    ],
+  },
+  pitfalls: [
+    { problem: "Leaving spaces, dashes or brackets in the number", fix: "Keep only the + and digits. The generator strips the rest." },
+    { problem: "Using sms: links on desktop-only pages", fix: "Desktop browsers often have no handler for sms: or tel:. Show the number as text as well." },
+    { problem: "Very long prefilled messages", fix: "Keep texts short. Some devices truncate the body or ask the user to split it." },
+  ],
+  faqs: [
+    { q: "Does the sms: body parameter work on both iPhone and Android?", a: "Yes. sms:NUMBER?body=TEXT is supported on current iOS and Android. Very old iOS versions needed &body= instead." },
+    { q: "How do I add an extension to a tel: link?", a: "Add a comma after the number followed by the extension, for example tel:+15555550123,204. The comma is a short pause before dialing it." },
+    { q: "Which devices support FaceTime links?", a: "facetime: and facetime-audio: open on Apple devices. Other devices will show nothing, so offer a tel: link too." },
+  ],
+};
 
 export const Route = createFileRoute("/sms-link-generator")({
-  head: () => buildHead({
-    title: TITLE, description: DESC, path: "/sms-link-generator",
-    name: "SMS Link Generator", faqs: FAQS,
-    breadcrumbs: [{ name: "Link Generator", item: "/" }, { name: "SMS Link Generator", item: "/sms-link-generator" }],
-    extraSchemas: [{
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      name: "How to use the SMS Link Generator",
-      step: STEPS.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: `Step ${i + 1}`, text: s })),
-    }],
-  }),
+  head: () => toolHead(c),
   component: Page,
 });
 
 function Page() {
   return (
-    <ToolLayout>
-      <Breadcrumbs trail={[{ label: "Link Generator", to: "/" }, { label: "SMS Link Generator" }]} />
-      <ToolHero h1={"SMS Click-to-Text Link Generator"} intro={"Build an `sms:` link with a phone number and pre-filled message that opens the user's default SMS app."} keywords={KW} />
-
+    <ToolPage c={c}>
       <ToolForm
-        fields={[{"name": "phone", "label": "Phone (E.164)", "type": "text", "placeholder": "+15555550123"}, {"name": "body", "label": "Pre-filled message", "type": "textarea", "placeholder": "Hi, I'd like to know more"}]}
-        build={(v) => { if(!v.phone) return ''; const p=String(v.phone).replace(/[^+0-9]/g,''); const b=v.body?`?&body=${encodeURIComponent(v.body)}`:''; return `sms:${p}${b}`; }}
-        
+        fields={[
+          { name: "kind", label: "Link type", type: "select", default: "sms", options: [
+            { value: "sms", label: "Text message (sms:)" }, { value: "tel", label: "Phone call (tel:)" },
+            { value: "facetime", label: "FaceTime video" }, { value: "facetime-audio", label: "FaceTime audio" },
+          ] },
+          { name: "phone", label: "Phone number (international format)", type: "tel", placeholder: "+15555550123" },
+          { name: "body", label: "Prefilled message (text only)", type: "textarea", placeholder: "Hi, I'd like a quote" },
+          { name: "ext", label: "Extension (call only)", type: "text", placeholder: "204" },
+          { name: "label", label: "Link text (for the HTML version)", type: "text", default: "Contact us" },
+          { name: "html", label: "Output as HTML link", type: "checkbox" },
+        ]}
+        build={(v) => {
+          const p = String(v.phone || "").replace(/[^+0-9]/g, "");
+          if (!p) return "";
+          let href = "";
+          if (v.kind === "tel") href = `tel:${p}${v.ext ? `,${String(v.ext).replace(/\D/g, "")}` : ""}`;
+          else if (v.kind === "sms") href = `sms:${p}${v.body ? `?body=${encodeURIComponent(String(v.body))}` : ""}`;
+          else href = `${v.kind}:${p}`;
+          return v.html ? `<a href="${href}">${String(v.label || "Contact us").replace(/</g, "&lt;")}</a>` : href;
+        }}
       />
-
-      <HowToUse heading={"How to use the sms link generator"} steps={STEPS} />
-
-      <AeoBlock
-        question={"What is an sms: link?"}
-        answer={"`sms:<phone>?&body=<text>` opens the device's SMS composer with the number and message ready. Use E.164 phone format (`+1` for the US)."}
-        keywords={KW}
-      />
-
-      <GeoBlock
-        heading={"USA use cases"}
-        keywords={KW}
-        items={[{"who": "Plumber in Houston, TX", "how": "Adds 'Text us' to Google Business listing."}, {"who": "Restaurant in NYC", "how": "Lets diners text for reservations."}, {"who": "Tutor in Boston, MA", "how": "Allows parents to SMS with one tap."}, {"who": "Salon in Phoenix, AZ", "how": "Sends appointment confirmations."}]}
-      />
-
-      <WorkedExample intro={"A poster CTA that opens the messages app with the keyword already typed."} rows={[{"input": "Number +15551234567, body \"JOIN\"", "output": "sms:+15551234567?&body=JOIN"}, {"input": "iOS-safe form", "output": "The &amp; after ? is what makes older iOS keep the body"}, {"input": "Body with a line break", "output": "Encoded as %0A; some Android clients strip it"}]} note={"The ?& quirk is real: iOS historically dropped the body without the extra ampersand, and it does no harm on Android."} />
-
-      <Pitfalls items={[{"problem": "Desktop visitors", "fix": "Nothing happens without a paired messages app. Show the number as text alongside the button."}, {"problem": "Long prefilled messages", "fix": "Anything over 160 characters becomes a multipart message and may be charged as several."}, {"problem": "Assuming delivery is free", "fix": "The sender pays their normal rate. Say so next to any shortcode-style CTA."}, {"problem": "Skipping the country code", "fix": "A local-format number fails for anyone roaming or abroad."}]} />
-
-      <FaqSection items={FAQS} keywords={KW} heading={"FAQ"} />
-
-      <ContextualLinks
-        heading="Related link generators"
-        links={[{"to": "/whatsapp-link-generator", "anchor": "WhatsApp Link Generator", "blurb": "wa.me click-to-chat link with prefilled message & QR."}, {"to": "/mailto-link-generator", "anchor": "Mailto Link Generator", "blurb": "HTML mailto link with subject, body, CC and BCC."}, {"to": "/sms-link-generator", "anchor": "Facetime Link Generator", "blurb": "sms: click-to-text deep links."}, {"to": "/qr-code-link-generator", "anchor": "QR Code Link Generator", "blurb": "Convert any link to a downloadable QR code PNG."}]}
-      />
-
-      <BackToHomeLink />
-    </ToolLayout>
+    </ToolPage>
   );
 }

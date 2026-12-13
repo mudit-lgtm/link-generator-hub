@@ -1,72 +1,78 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ToolForm } from "@/components/tool-ui";
+import { ToolPage, toolHead, type ToolPageConfig } from "@/components/tool-page";
 
-import { ToolLayout } from "@/components/ToolLayout";
-import {
-  ToolHero, ToolCard, Field, inputCls, OutputBlock, HowToUse, FaqSection,
-  ContextualLinks, WorkedExample, Pitfalls, BackToHomeLink, Breadcrumbs, buildHead, AeoBlock, GeoBlock, ToolForm,
-} from "@/components/tool-ui";
-import { SEO } from "@/lib/seo-keywords";
-
-const KW = SEO["/payment-link-generator"]?.keywords ?? [];
-
-const FAQS = [{"q": "Which processor is easiest?", "a": "Stripe Payment Links and Square Checkout don't require code — generate URLs from their dashboards."}, {"q": "Are payment links secure?", "a": "Yes — checkout happens on the processor's domain with TLS and PCI-compliance built in."}, {"q": "Can I prefill the amount?", "a": "Yes — most processors accept `amount` or `value` query params on hosted links."}, {"q": "How do I refund?", "a": "Issue the refund inside the processor's dashboard; the link itself is just a checkout entry point."}, {"q": "Can I shorten the URL?", "a": "Yes — pair the link with our short-link generator for SMS and bios."}];
-const STEPS = ["Get your hosted checkout base URL from Stripe, Square or PayPal.", "Set amount, currency and description.", "Copy the composed URL.", "Send by email, SMS or QR code."];
-const TITLE = "Payment Link Generator — Free Online Tool";
-const DESC = "Compose a structured payment-request URL (amount, currency, description) you can plug into any processor's hosted-checkout pattern.";
+const c: ToolPageConfig = {
+  path: "/payment-link-generator",
+  name: "Payment Link Generator",
+  title: "Payment Link Generator — PayPal.Me, Venmo, Cash App, UPI",
+  description: "Create PayPal.Me, Venmo, Cash App and UPI payment request links with a preset amount and note. Share by text, email or QR code. Free, no signup.",
+  h1: "Payment Link Generator",
+  intro: "Generate a payment request link for PayPal.Me, Venmo, Cash App or UPI. The amount and note are filled in so the payer only has to confirm.",
+  steps: ["Select the payment app.", "Enter your username, $cashtag or UPI ID.", "Add an optional amount and note, then copy the link or turn it into a QR code."],
+  aeo: {
+    question: "How do I create a PayPal.Me or Cash App payment link?",
+    answer: "PayPal.Me links look like paypal.me/USERNAME/25USD and Cash App links like cash.app/$CASHTAG/25. Add the amount after the username to prefill it. Venmo and UPI use query parameters for amount and note.",
+  },
+  example: {
+    intro: "A $25 payment request for \"Invoice 1042\":",
+    rows: [
+      { input: "PayPal.Me — acmestudio, 25, USD", output: "https://paypal.me/acmestudio/25USD" },
+      { input: "Cash App — $acmestudio, 25", output: "https://cash.app/$acmestudio/25" },
+      { input: "Venmo — acmestudio, 25, note", output: "venmo://paycharge?txn=pay&recipients=acmestudio&amount=25&note=Invoice%201042" },
+      { input: "UPI — acme@okhdfcbank, 499 INR", output: "upi://pay?pa=acme@okhdfcbank&pn=Acme&am=499&cu=INR&tn=Invoice%201042" },
+    ],
+    note: "UPI and Venmo deep links open the installed app. They do not open on desktop.",
+  },
+  pitfalls: [
+    { problem: "Sharing a Venmo or UPI deep link on desktop", fix: "These links need the mobile app. For web pages, use the Venmo profile link or show a QR code." },
+    { problem: "Forgetting the currency on PayPal.Me", fix: "Add a currency code such as USD or EUR after the amount, otherwise PayPal uses the payer's default." },
+    { problem: "Typing the wrong UPI ID", fix: "UPI links send money to exactly the ID you enter. Test with a small amount first." },
+  ],
+  faqs: [
+    { q: "Is this safe to use?", a: "The tool only builds a link in your browser. Money moves through PayPal, Venmo, Cash App or your UPI app, never through this site." },
+    { q: "Can I prefill the amount?", a: "Yes for PayPal.Me, Cash App, Venmo and UPI. Leave it blank if you want the payer to choose." },
+    { q: "Where did the old Cash App, Venmo, PayPal.Me and UPI pages go?", a: "They are merged into this page, since all four produce the same kind of link." },
+  ],
+};
 
 export const Route = createFileRoute("/payment-link-generator")({
-  head: () => buildHead({
-    title: TITLE, description: DESC, path: "/payment-link-generator",
-    name: "Payment Link Generator", faqs: FAQS,
-    breadcrumbs: [{ name: "Link Generator", item: "/" }, { name: "Payment Link Generator", item: "/payment-link-generator" }],
-    extraSchemas: [{
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      name: "How to use the Payment Link Generator",
-      step: STEPS.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: `Step ${i + 1}`, text: s })),
-    }],
-  }),
+  head: () => toolHead(c),
   component: Page,
 });
 
 function Page() {
+  const e = encodeURIComponent;
   return (
-    <ToolLayout>
-      <Breadcrumbs trail={[{ label: "Link Generator", to: "/" }, { label: "Payment Link Generator" }]} />
-      <ToolHero h1={"Hosted Payment Request Link Helper"} intro={"Compose a structured payment-request URL (amount, currency, description) you can plug into any processor's hosted-checkout pattern."} keywords={KW} />
-
+    <ToolPage c={c}>
       <ToolForm
-        fields={[{"name": "base", "label": "Hosted checkout base URL", "type": "url", "placeholder": "https://yourstore.com/pay"}, {"name": "amount", "label": "Amount", "type": "number", "placeholder": "49.00"}, {"name": "currency", "label": "Currency", "type": "select", "options": [{"value": "USD", "label": "USD"}, {"value": "EUR", "label": "EUR"}, {"value": "GBP", "label": "GBP"}, {"value": "CAD", "label": "CAD"}, {"value": "AUD", "label": "AUD"}, {"value": "INR", "label": "INR"}]}, {"name": "desc", "label": "Description", "type": "text", "placeholder": "Pro plan — annual"}]}
-        build={(v) => { if(!v.base||!v.amount) return ''; try{ const url=new URL(v.base); url.searchParams.set('amount',v.amount); url.searchParams.set('currency',v.currency); if(v.desc) url.searchParams.set('description',v.desc); return url.toString(); }catch{return ''} }}
-        
+        fields={[
+          { name: "app", label: "Payment app", type: "select", default: "paypal", options: [
+            { value: "paypal", label: "PayPal.Me" }, { value: "cashapp", label: "Cash App" },
+            { value: "venmo", label: "Venmo (app link)" }, { value: "venmoweb", label: "Venmo (profile page)" }, { value: "upi", label: "UPI (India)" },
+          ] },
+          { name: "user", label: "Username, $cashtag or UPI ID", type: "text", placeholder: "acmestudio" },
+          { name: "amount", label: "Amount (optional)", type: "number", placeholder: "25" },
+          { name: "cur", label: "Currency (PayPal.Me only)", type: "select", default: "USD", options: ["USD", "EUR", "GBP", "CAD", "AUD"].map((x) => ({ value: x, label: x })) },
+          { name: "note", label: "Note (optional)", type: "text", placeholder: "Invoice 1042" },
+          { name: "pn", label: "Payee name (UPI only)", type: "text", placeholder: "Acme Studio" },
+        ]}
+        build={(v) => {
+          const u = String(v.user || "").trim().replace(/^[$@]/, "").replace(/^https?:\/\/[^/]+\/(u\/)?/, "");
+          if (!u) return "";
+          const amt = v.amount ? String(v.amount) : "";
+          switch (v.app) {
+            case "cashapp": return `https://cash.app/$${u}${amt ? `/${amt}` : ""}`;
+            case "venmo": return `venmo://paycharge?txn=pay&recipients=${e(u)}${amt ? `&amount=${amt}` : ""}${v.note ? `&note=${e(String(v.note))}` : ""}`;
+            case "venmoweb": return `https://venmo.com/u/${e(u)}`;
+            case "upi": {
+              const q = [`pa=${u}`, v.pn ? `pn=${e(String(v.pn))}` : "", amt ? `am=${amt}` : "", "cu=INR", v.note ? `tn=${e(String(v.note))}` : ""].filter(Boolean);
+              return `upi://pay?${q.join("&")}`;
+            }
+            default: return `https://paypal.me/${e(u)}${amt ? `/${amt}${v.cur}` : ""}`;
+          }
+        }}
       />
-
-      <HowToUse heading={"How to use the payment link generator"} steps={STEPS} />
-
-      <AeoBlock
-        question={"How do I generate a payment link?"}
-        answer={"Pick a processor that supports hosted payment links (Stripe Payment Links, PayPal Buttons, Square Online Checkout). Each provides a base URL plus query parameters for amount, currency and description."}
-        keywords={KW}
-      />
-
-      <GeoBlock
-        heading={"USA use cases"}
-        keywords={KW}
-        items={[{"who": "Freelancer in Austin, TX", "how": "Sends pay-as-you-go invoices with a one-tap link."}, {"who": "Coach in LA, CA", "how": "Embeds a checkout link in the booking confirmation email."}, {"who": "Online store in NYC", "how": "Generates ad-hoc payment requests for custom orders."}, {"who": "Nonprofit in Boston, MA", "how": "Builds donation links with preset amounts."}]}
-      />
-
-      <WorkedExample intro={"An invoice request sent by email and the same amount collected in person by QR."} rows={[{"input": "$120.00, memo \"Invoice 1042\"", "output": "A hosted checkout URL with the amount locked"}, {"input": "Amount left open", "output": "A tip or donation page where the payer chooses"}, {"input": "Same link as QR", "output": "Printed on the invoice for tap-to-pay at the counter"}]} note={"Locking the amount removes underpayment disputes; leaving it open is better for tips and donations, where averages rise when people choose."} />
-
-      <Pitfalls items={[{"problem": "Reusing one link for many invoices", "fix": "Payments arrive with no reference. Generate one per invoice and put the number in the memo."}, {"problem": "No expiry on a quoted price", "fix": "A link from six months ago still charges the old price. Set an expiry when the quote has one."}, {"problem": "Collecting card details yourself", "fix": "Always send people to the provider's hosted page; handling card numbers directly pulls you into PCI scope."}, {"problem": "Ignoring the fee on small amounts", "fix": "Fixed per-transaction fees can take a tenth of a $5 payment. Set a sensible minimum."}]} />
-
-      <FaqSection items={FAQS} keywords={KW} heading={"FAQ"} />
-
-      <ContextualLinks
-        heading="Related link generators"
-        links={[{"to": "/payment-link-generator", "anchor": "PayPal.Me Link Generator", "blurb": "Build hosted Stripe-style payment request links."}, {"to": "/short-link-generator", "anchor": "Short Link Generator", "blurb": "Free short link & tiny URL generator with custom alias."}, {"to": "/qr-code-link-generator", "anchor": "QR Code Link Generator", "blurb": "Convert any link to a downloadable QR code PNG."}, {"to": "/mailto-link-generator", "anchor": "Mailto Link Generator", "blurb": "HTML mailto link with subject, body, CC and BCC."}]}
-      />
-
-      <BackToHomeLink />
-    </ToolLayout>
+    </ToolPage>
   );
 }

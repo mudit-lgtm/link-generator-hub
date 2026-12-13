@@ -47,22 +47,7 @@ export function Field({ label, children, hint }: { label: string; children: Reac
 export const inputCls =
   "w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/60 focus:border-primary transition";
 
-/* -----------------------------------------------------------
- * Keyword highlighting (auto-bold)
- * --------------------------------------------------------- */
-function highlight(text: string, keywords?: string[]): ReactNode {
-  if (!keywords || keywords.length === 0) return text;
-  // Sort longest-first to prefer multi-word matches.
-  const sorted = [...keywords].sort((a, b) => b.length - a.length);
-  const escaped = sorted.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  const re = new RegExp(`(${escaped.join("|")})`, "ig");
-  const parts = text.split(re);
-  return parts.map((p, i) =>
-    re.test(p) ? <strong key={i} className="kw">{p}</strong> : <span key={i}>{p}</span>,
-  );
-}
-
-export function FaqSection({ items, heading = "Frequently asked questions", keywords }: { items: { q: string; a: string }[]; heading?: string; keywords?: string[] }) {
+export function FaqSection({ items, heading = "Frequently asked questions" }: { items: { q: string; a: string }[]; heading?: string; keywords?: string[] }) {
   return (
     <section className="mt-12" aria-labelledby="faq-heading">
       <h2 id="faq-heading" className="text-2xl md:text-3xl font-bold mb-5 text-gradient-sunset">{heading}</h2>
@@ -70,10 +55,10 @@ export function FaqSection({ items, heading = "Frequently asked questions", keyw
         {items.map((it) => (
           <details key={it.q} className="rounded-xl border border-border bg-card p-4 group shadow-card">
             <summary className="cursor-pointer font-semibold text-sm md:text-base list-none flex justify-between items-center gap-3">
-              <span>{highlight(it.q, keywords)}</span>
+              <span>{it.q}</span>
               <span className="text-primary group-open:rotate-180 transition-transform">⌄</span>
             </summary>
-            <p className="mt-3 text-sm md:text-base text-muted-foreground leading-relaxed">{highlight(it.a, keywords)}</p>
+            <p className="mt-3 text-sm md:text-base text-muted-foreground leading-relaxed">{it.a}</p>
           </details>
         ))}
       </div>
@@ -81,7 +66,7 @@ export function FaqSection({ items, heading = "Frequently asked questions", keyw
   );
 }
 
-export function ToolHero({ h1, intro, keywords, eyebrow }: { h1: string; intro: string; keywords?: string[]; eyebrow?: string }) {
+export function ToolHero({ h1, intro, eyebrow }: { h1: string; intro: string; keywords?: string[]; eyebrow?: string }) {
   return (
     <div className="mb-8 animate-fade-up">
       {eyebrow && (
@@ -92,7 +77,7 @@ export function ToolHero({ h1, intro, keywords, eyebrow }: { h1: string; intro: 
       <h1 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 leading-tight">
         <span className="text-gradient-sunset">{h1}</span>
       </h1>
-      <p className="text-foreground/80 leading-relaxed text-base md:text-lg">{highlight(intro, keywords)}</p>
+      <p className="text-foreground/80 leading-relaxed text-base md:text-lg">{intro}</p>
     </div>
   );
 }
@@ -122,56 +107,15 @@ export function HowToUse({ steps, heading = "How to use" }: { steps: string[]; h
   );
 }
 
-export type SeoSection = { h2: string; paragraphs: string[]; bullets?: string[] };
-
-export function SeoLongform({ sections, keywords }: { sections: SeoSection[]; keywords?: string[] }) {
-  return (
-    <article className="mt-14">
-      {sections.map((s, i) => (
-        <section key={i} className="mb-8">
-          <h2 className="text-xl md:text-2xl font-bold mb-3 text-foreground">{highlight(s.h2, keywords)}</h2>
-          {s.paragraphs.map((p, j) => (
-            <p key={j} className="text-sm md:text-base text-foreground/80 leading-relaxed mb-3">
-              {highlight(p, keywords)}
-            </p>
-          ))}
-          {s.bullets && (
-            <ul className="list-disc list-inside text-sm md:text-base text-foreground/80 space-y-1">
-              {s.bullets.map((b, k) => <li key={k}>{highlight(b, keywords)}</li>)}
-            </ul>
-          )}
-        </section>
-      ))}
-    </article>
-  );
-}
-
 /* AEO direct-answer block (≤55 words, optimized for AI Overviews / featured snippets) */
-export function AeoBlock({ question, answer, keywords }: { question: string; answer: string; keywords?: string[] }) {
+export function AeoBlock({ question, answer }: { question: string; answer: string; keywords?: string[] }) {
   return (
     <section className="mt-10 rounded-2xl border border-primary/30 bg-accent/40 p-5 md:p-6 relative">
       <span className="absolute -top-3 left-4 text-[10px] font-bold uppercase tracking-widest bg-gradient-sunset text-white px-2 py-0.5 rounded-md">
         Direct answer
       </span>
       <h2 className="text-lg md:text-xl font-bold mb-2">{question}</h2>
-      <p className="text-sm md:text-base text-foreground/90 leading-relaxed">{highlight(answer, keywords)}</p>
-    </section>
-  );
-}
-
-/* GEO (Generative Engine / local) block — US business-context examples */
-export function GeoBlock({ heading = "Real-world USA use cases", items, keywords }: { heading?: string; items: { who: string; how: string }[]; keywords?: string[] }) {
-  return (
-    <section className="mt-10">
-      <h2 className="text-xl md:text-2xl font-bold mb-4">{heading}</h2>
-      <div className="grid sm:grid-cols-2 gap-3">
-        {items.map((it, i) => (
-          <div key={i} className="rounded-xl border border-border bg-card p-4 shadow-card">
-            <p className="font-semibold text-foreground text-sm md:text-base mb-1">{it.who}</p>
-            <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">{highlight(it.how, keywords)}</p>
-          </div>
-        ))}
-      </div>
+      <p className="text-sm md:text-base text-foreground/90 leading-relaxed">{answer}</p>
     </section>
   );
 }
@@ -232,22 +176,6 @@ export function Pitfalls({ heading = "Mistakes that break this link", items }: {
   );
 }
 
-export function ContextualLinks({ heading = "Related link generators", links }: { heading?: string; links: { to: string; anchor: string; blurb: string }[] }) {
-  return (
-    <section className="mt-12 rounded-2xl border border-border bg-card p-5 md:p-6 shadow-card">
-      <h2 className="text-lg md:text-xl font-bold mb-3">{heading}</h2>
-      <ul className="space-y-2 text-sm md:text-base">
-        {links.map((l) => (
-          <li key={l.to + l.anchor}>
-            <Link to={l.to} className="text-primary font-semibold hover:underline">{l.anchor}</Link>
-            <span className="text-muted-foreground"> — {l.blurb}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 export function Breadcrumbs({ trail }: { trail: { label: string; to?: string }[] }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-4 text-xs text-muted-foreground">
@@ -269,7 +197,8 @@ export function Breadcrumbs({ trail }: { trail: { label: string; to?: string }[]
 
 type Faq = { q: string; a: string };
 
-export const SITE_URL = "https://shortlink.businestools.online";
+import { SITE_URL } from "@/lib/tools";
+export { SITE_URL };
 
 function absoluteUrl(path: string) {
   return new URL(path, `${SITE_URL}/`).href;
@@ -298,7 +227,7 @@ export function buildSchemas({ name, description, url, faqs, breadcrumbs, extra 
       type: "application/ld+json",
       children: JSON.stringify({
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
+        "@type": "WebApplication",
         name, description,
         applicationCategory: "UtilitiesApplication",
         operatingSystem: "Web",
@@ -306,26 +235,6 @@ export function buildSchemas({ name, description, url, faqs, breadcrumbs, extra 
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         isAccessibleForFree: true,
         publisher: { "@type": "Organization", name: "Businestools Links", url: SITE_URL + "/" },
-      }),
-    },
-    {
-      type: "application/ld+json",
-      children: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      }),
-    },
-    {
-      type: "application/ld+json",
-      children: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        name, description, url: absoluteUrl(url),
       }),
     },
   ];
@@ -378,81 +287,60 @@ export function buildHead({ title, description, path, faqs, name, breadcrumbs, e
  * Generic per-tool form runner
  * --------------------------------------------------------- */
 export type FieldDef =
-  | { name: string; label: string; type: "text" | "url" | "email" | "tel" | "number"; placeholder?: string; default?: string; hint?: string }
+  | { name: string; label: string; type: "text" | "url" | "email" | "tel" | "number" | "datetime-local" | "date"; placeholder?: string; default?: string; hint?: string }
   | { name: string; label: string; type: "textarea"; placeholder?: string; default?: string; hint?: string; rows?: number }
   | { name: string; label: string; type: "select"; options: { value: string; label: string }[]; default?: string; hint?: string }
-  | { name: string; label: string; type: "checkbox"; default?: boolean; hint?: string }
-  | { name: string; label: string; type: "file"; accept: string; hint?: string };
+  | { name: string; label: string; type: "checkbox"; default?: boolean; hint?: string };
+
+type Values = Record<string, any>;
 
 export type ToolFormProps = {
   fields: FieldDef[];
-  build: (values: Record<string, any>) => string;
-  preview?: "image" | "audio" | "video" | "pdf" | "qr" | null;
+  /** Returns the generated output, or "" when the input is incomplete or invalid. */
+  build: (values: Values) => string;
+  /** Returns a message explaining why there is no output (or a warning about the output). */
+  notes?: (values: Values, out: string) => string | null | undefined;
+  /** Extra UI under the output, e.g. a live preview. */
+  extra?: (values: Values, out: string) => ReactNode;
+  /** Hide fields depending on other values. */
+  showIf?: Record<string, (values: Values) => boolean>;
   outputLabel?: string;
   multiline?: boolean;
 };
 
-export function ToolForm({ fields, build, preview = null, outputLabel = "Generated link", multiline = false }: ToolFormProps) {
-  const initial: Record<string, string | boolean | File | null> = {};
-  for (const f of fields) {
-    if (f.type === "checkbox") initial[f.name] = (f as any).default ?? false;
-    else if (f.type === "file") initial[f.name] = null;
-    else initial[f.name] = (f as any).default ?? "";
-  }
-  const [values, setValues] = useState(initial);
-  const [blobUrl, setBlobUrl] = useState<string>("");
-  const fileFieldName = fields.find((f) => f.type === "file")?.name;
+const OPENABLE = /^(https?:\/\/|mailto:|tel:|sms:)/i;
 
-  useEffect(() => {
-    if (!fileFieldName) return;
-    const f = values[fileFieldName] as File | null;
-    if (f instanceof File) {
-      const u = URL.createObjectURL(f);
-      setBlobUrl(u);
-      return () => URL.revokeObjectURL(u);
-    }
-    setBlobUrl("");
-  }, [fileFieldName, values[fileFieldName as string]]);
+export function ToolForm({ fields, build, notes, extra, showIf, outputLabel = "Generated link", multiline = false }: ToolFormProps) {
+  const initial: Values = {};
+  for (const f of fields) initial[f.name] = f.type === "checkbox" ? (f.default ?? false) : ((f as { default?: string }).default ?? "");
+  const [values, setValues] = useState<Values>(initial);
 
   const out = useMemo(() => {
-    try {
-      const v = fileFieldName ? { ...values, [fileFieldName]: blobUrl ? blobUrl : null, __blobUrl: blobUrl } : values;
-      return build(v as any) || "";
-    } catch {
-      return "";
-    }
-  }, [values, blobUrl, build, fileFieldName]);
+    try { return build(values) || ""; } catch { return ""; }
+  }, [values, build]);
+  const note = useMemo(() => {
+    try { return notes?.(values, out) ?? null; } catch { return null; }
+  }, [values, out, notes]);
 
-  const update = (name: string, v: string | boolean | File | null) =>
-    setValues((p) => ({ ...p, [name]: v }));
+  const update = (name: string, v: string | boolean) => setValues((p) => ({ ...p, [name]: v }));
 
   return (
     <ToolCard>
       {fields.map((f) => {
+        if (showIf?.[f.name] && !showIf[f.name](values)) return null;
         if (f.type === "textarea") {
           return (
             <Field key={f.name} label={f.label} hint={f.hint}>
-              <textarea
-                className={inputCls + " min-h-[88px]"}
-                rows={f.rows ?? 3}
-                placeholder={f.placeholder}
-                value={(values[f.name] as string) ?? ""}
-                onChange={(e) => update(f.name, e.target.value)}
-              />
+              <textarea className={inputCls + " min-h-[88px]"} rows={f.rows ?? 3} placeholder={f.placeholder}
+                value={(values[f.name] as string) ?? ""} onChange={(e) => update(f.name, e.target.value)} />
             </Field>
           );
         }
         if (f.type === "select") {
           return (
             <Field key={f.name} label={f.label} hint={f.hint}>
-              <select
-                className={inputCls}
-                value={(values[f.name] as string) ?? ""}
-                onChange={(e) => update(f.name, e.target.value)}
-              >
-                {f.options.map((o) => (
-                  <option key={o.value} value={o.value}>{o.label}</option>
-                ))}
+              <select className={inputCls} value={(values[f.name] as string) ?? ""} onChange={(e) => update(f.name, e.target.value)}>
+                {f.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
             </Field>
           );
@@ -460,79 +348,30 @@ export function ToolForm({ fields, build, preview = null, outputLabel = "Generat
         if (f.type === "checkbox") {
           return (
             <label key={f.name} className="flex items-center gap-2 text-sm font-medium select-none">
-              <input
-                type="checkbox"
-                checked={!!values[f.name]}
-                onChange={(e) => update(f.name, e.target.checked)}
-                className="w-4 h-4 rounded border-input accent-primary"
-              />
+              <input type="checkbox" checked={!!values[f.name]} onChange={(e) => update(f.name, e.target.checked)} className="w-4 h-4 rounded border-input accent-primary" />
               <span>{f.label}</span>
               {f.hint && <span className="text-xs text-muted-foreground ml-1">{f.hint}</span>}
             </label>
           );
         }
-        if (f.type === "file") {
-          return <FileField key={f.name} label={f.label} accept={f.accept} hint={f.hint} onFile={(file) => update(f.name, file)} />;
-        }
         return (
           <Field key={f.name} label={f.label} hint={f.hint}>
-            <input
-              type={f.type}
-              className={inputCls}
-              placeholder={f.placeholder}
-              value={(values[f.name] as string) ?? ""}
-              onChange={(e) => update(f.name, e.target.value)}
-            />
+            <input type={f.type} className={inputCls} placeholder={f.placeholder} value={(values[f.name] as string) ?? ""} onChange={(e) => update(f.name, e.target.value)} />
           </Field>
         );
       })}
 
       <div>
         <span className="block text-sm font-semibold mb-1.5">{outputLabel}</span>
-        <OutputBlock value={out} multiline={multiline} />
+        <OutputBlock value={out} multiline={multiline || out.startsWith("<") || out.includes("\n")} />
+        {out && OPENABLE.test(out) && !out.startsWith("<") && !out.includes("\n") && (
+          <a href={out} target={out.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="inline-block mt-2 text-xs font-semibold text-primary hover:underline">
+            Test this link ↗
+          </a>
+        )}
+        {note && <p role="status" className="mt-2 text-xs md:text-sm text-amber-700 dark:text-amber-400">{note}</p>}
       </div>
-
-      {preview === "image" && out && <img src={out} alt="Preview" className="mt-3 max-h-64 rounded-lg border border-border" />}
-      {preview === "audio" && out && <audio controls src={out} className="mt-3 w-full" />}
-      {preview === "video" && out && <video controls src={out} className="mt-3 w-full max-h-72 rounded-lg border border-border" />}
-      {preview === "pdf" && out && <iframe src={out} title="PDF preview" className="mt-3 w-full h-72 rounded-lg border border-border" />}
-      {preview === "qr" && out && (
-        <img
-          src={`https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=${encodeURIComponent(out)}`}
-          alt="QR code preview"
-          className="mt-3 w-48 h-48 rounded-lg border border-border bg-white p-2"
-        />
-      )}
+      {extra?.(values, out)}
     </ToolCard>
-  );
-}
-
-export function FileField({ label, accept, hint, onFile }: { label: string; accept: string; hint?: string; onFile: (f: File | null) => void }) {
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [name, setName] = useState<string>("");
-  return (
-    <Field label={label} hint={hint ?? "Files stay in your browser — nothing is uploaded."}>
-      <div className="flex items-center gap-2">
-        <button
-          type="button"
-          onClick={() => inputRef.current?.click()}
-          className="px-3 py-2 rounded-lg border border-input bg-background text-sm font-semibold hover:bg-accent transition"
-        >
-          Choose file
-        </button>
-        <span className="text-xs text-muted-foreground truncate">{name || "No file selected"}</span>
-        <input
-          ref={inputRef}
-          type="file"
-          accept={accept}
-          className="hidden"
-          onChange={(e) => {
-            const f = e.target.files?.[0] ?? null;
-            setName(f?.name ?? "");
-            onFile(f);
-          }}
-        />
-      </div>
-    </Field>
   );
 }
